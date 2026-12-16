@@ -1,0 +1,963 @@
+/* ========== Layout ========== */
+/* The sky is in components/SkyBackground.css */
+
+.app {
+  min-height: 100vh;
+  /* 72px at the bottom: room under the last box, so the Windows taskbar
+     (or a phone's bottom bar) never covers it */
+  padding: 24px 16px 72px;
+}
+
+.container {
+  position: relative;
+  z-index: 1; /* above the sky */
+  max-width: 960px;
+  margin: 0 auto;
+  /* A column: the boxes are one under the other */
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* the same space between all the boxes */
+}
+
+/* The first screen (before the first search) has more space between the boxes */
+.container.container-welcome {
+  gap: 36px;
+}
+
+/* The copyright box is not part of the app, so it is further away from the 3 boxes */
+.container-welcome .app-footer {
+  margin-top: 40px;
+}
+
+/* On the black first screen, the small boxes are black and gold too */
+.container-welcome .chip,
+.container-welcome .recent-title,
+.container-welcome .unit-toggle,
+.container-welcome .app-footer {
+  background: var(--black);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+}
+
+.container-welcome .chip:hover:not(:disabled) {
+  background: var(--yellow);
+}
+
+/* ========== Black glass card (used by many components) ========== */
+
+.card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  animation: fadeInUp 0.5s ease both;
+}
+
+/* ========== Header ========== */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px; /* no box: the title and the toggle are on the sky */
+}
+
+/* A dark shadow behind the text, so it is easy to read on a light sky */
+.app-header h1 {
+  font-size: 2rem;
+  color: var(--yellow);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* ========== °C / °F toggle ========== */
+
+.unit-toggle {
+  display: flex;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.unit-toggle button {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.unit-toggle button.active {
+  background: var(--red);
+  color: var(--text);
+}
+
+/* ========== Search bar ========== */
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 18px;
+  background: #ffffff; /* a white bar, so it stands out on every sky */
+  border: 2px solid transparent;
+  border-radius: 999px; /* a pill */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* :focus-within = when the input inside the bar is selected */
+.search-row:focus-within {
+  box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.3); /* a soft yellow glow */
+}
+
+.search-icon {
+  font-size: 1.2rem;
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 4px;
+  font-size: 1.05rem;
+  border: none;
+  background: transparent; /* the bar gives the color */
+  color: var(--black);
+}
+
+.search-row input::placeholder {
+  color: #6b7280; /* grey */
+}
+
+.search-row input:focus {
+  outline: none; /* the glow of the bar shows the focus */
+}
+
+.search-row .btn {
+  border-radius: 999px;
+}
+
+/* Yellow text is hard to read on white, so in the bar this button is navy */
+.search-row .btn-secondary {
+  color: #13233d;
+  border-color: #13233d;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--yellow-dark);
+}
+
+.btn-secondary {
+  background: transparent; /* takes the navy color of the bar or the box behind it */
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+}
+
+.input-error {
+  display: inline-block;
+  margin: 8px 0 0 18px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--glass);
+  color: #ffb3b3;
+  font-weight: 600;
+}
+
+/* ========== Recent searches and city buttons ========== */
+
+.recent-searches,
+.welcome-cities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.recent-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--glass);
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+.chip:hover:not(:disabled) {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.chip-clear {
+  border-style: dashed;
+}
+
+/* ========== Error message ========== */
+
+.error-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: rgba(200, 35, 51, 0.95);
+  padding: 12px 16px;
+  border-radius: 12px;
+  animation: shake 0.4s ease;
+}
+
+.error-message button {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+/* ========== Loader ========== */
+
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin: 40px auto;
+  padding: 24px 32px;
+  border-radius: 16px;
+  background: var(--glass);
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid rgba(255, 215, 0, 0.25);
+  border-top-color: var(--yellow);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ========== Welcome card ========== */
+
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 16px;
+  /* No box: the text is on the sky, with a dark shadow to read it easily */
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  animation: fadeInUp 0.5s ease both;
+}
+
+.welcome-icon {
+  font-size: 5.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.welcome h2 {
+  margin: 16px 0 10px;
+  font-size: 2rem;
+  color: var(--red); /* the red of "Web" on my personal website */
+}
+
+.welcome-text {
+  font-size: 1.05rem;
+}
+
+.welcome-cities {
+  justify-content: center;
+  margin: 24px 0 0;
+}
+
+/* The line above the 3 boxes: from gold to red */
+.welcome-features::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--yellow), var(--red));
+}
+
+/* The city buttons of the welcome screen: black and gold (hover: gold, from .chip) */
+.city-chip {
+  background: var(--black);
+  border: 1px solid var(--yellow);
+  color: var(--yellow);
+  font-weight: 700;
+  text-shadow: none;
+}
+
+/* The 3 things the app can do */
+.welcome-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px; /* more space between the 3 boxes */
+  margin-top: 32px;
+  padding-top: 40px; /* space between the line and the 3 boxes */
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
+
+.welcome-features div {
+  flex: 1 1 90px; /* 3 boxes in one row, also on phones */
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(11, 11, 11, 0.85); /* black, like my website */
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  font-size: 0.85rem;
+  text-shadow: none;
+}
+
+.welcome-features span {
+  display: block;
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+/* ========== Current weather ========== */
+
+.current-weather {
+  padding: 24px;
+  margin-bottom: 16px; /* same space as between the other boxes */
+}
+
+.current-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.city-name {
+  font-size: 2rem;
+  color: var(--yellow);
+}
+
+.date {
+  color: var(--text-soft);
+  margin-top: 4px;
+}
+
+.description {
+  text-transform: capitalize;
+  font-size: 1.2rem;
+  margin-top: 12px;
+}
+
+.temperature-box {
+  display: flex;
+  align-items: center;
+}
+
+/* ----- Weather emoji (main card, next 24 hours, 5 days) ----- */
+
+.weather-emoji {
+  display: inline-block;
+  line-height: 1;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+.emoji-large {
+  font-size: 5.5rem;
+  margin-right: 12px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.emoji-medium {
+  font-size: 2.6rem;
+  margin: 8px 0;
+}
+
+.emoji-small {
+  font-size: 1.8rem;
+  margin: 6px 0;
+}
+
+/* The wind arrow turns to show the wind direction */
+.wind-arrow {
+  display: inline-block;
+  color: var(--yellow);
+  font-size: 1.3rem;
+  transition: transform 0.6s ease;
+}
+
+.temperature {
+  font-size: 4.5rem;
+  font-weight: 300;
+  line-height: 1;
+  text-shadow: 0 0 24px rgba(255, 215, 0, 0.25); /* a soft yellow glow */
+}
+
+.temperature span {
+  font-size: 2rem;
+  vertical-align: top;
+  color: var(--yellow);
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+}
+
+.min-max {
+  margin: 8px 0 20px;
+  font-weight: 600;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.weather-detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--glass-light);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 12px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.weather-detail:hover {
+  transform: scale(1.04);
+  border-color: var(--yellow);
+}
+
+.detail-icon {
+  font-size: 1.5rem;
+}
+
+.detail-label {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.detail-value {
+  font-weight: 600;
+}
+
+/* ========== Sunrise & sunset + tip of the day ========== */
+
+.extra-row {
+  display: grid;
+  grid-template-columns: 3fr 2fr; /* the sun card is a bit wider */
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 1rem;
+  color: var(--yellow);
+  margin-bottom: 12px;
+}
+
+.sun-path,
+.weather-tip {
+  padding: 18px 20px;
+  animation-delay: 0.15s;
+}
+
+/* The box is half as tall as the circle, and hides the bottom half */
+.sun-arc-box {
+  position: relative;
+  width: 220px;
+  height: 110px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.sun-arc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 215, 0, 0.6);
+}
+
+/* The arm goes from the left edge to the center of the circle (bottom middle).
+   It turns around its right end (the center), like the hand of a clock. */
+.sun-arm {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 110px;
+  height: 2px;
+  transform-origin: right center;
+  transition: transform 1.2s ease;
+}
+
+.sun-dot {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  font-size: 1.6rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.9));
+}
+
+.moon-dot {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  font-size: 2.2rem;
+}
+
+.sun-times {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.sun-times span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-soft);
+}
+
+.sun-times p:last-child {
+  text-align: right;
+}
+
+.day-length {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-soft);
+}
+
+.weather-tip {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+/* Same place as the title of the "Sunrise & Sunset" card */
+.weather-tip .card-title {
+  text-align: left;
+}
+
+/* margin auto (top and bottom) keeps the tip in the middle of the card */
+.tip-emoji {
+  margin-top: auto;
+  font-size: 3.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.tip-text {
+  margin: 10px 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* ========== While new data is loading ========== */
+
+.weather-content {
+  transition: opacity 0.3s;
+}
+
+/* The old data stays on the page, faded, until the new data arrives */
+.weather-content.updating {
+  opacity: 0.5;
+  pointer-events: none; /* no clicks while loading */
+}
+
+/* ========== Next 24 hours ========== */
+
+.hourly {
+  margin-bottom: 16px;
+}
+
+.hourly-list {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  overflow-x: auto; /* scroll sideways if the cards do not fit */
+  scroll-snap-type: x mandatory;
+  animation-delay: 0.25s;
+}
+
+.hour-item {
+  flex: 1 0 84px; /* grow, never shrink, at least 84px */
+  text-align: center;
+  padding: 10px 4px;
+  border-radius: 14px;
+  scroll-snap-align: start;
+  transition: background 0.3s;
+}
+
+.hour-item:first-child {
+  background: rgba(255, 112, 67, 0.2);
+  border: 1px solid var(--border);
+}
+
+.hour-item:hover {
+  background: var(--glass-light);
+}
+
+.hour-time {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.hour-item:first-child .hour-time {
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+.hour-temp {
+  font-weight: 700;
+}
+
+/* The coldest and the warmest hour (same colours as the temperature bars) */
+.hour-temp.coldest {
+  color: #5ec8ff;
+}
+
+.hour-temp.warmest {
+  color: #ff8c42;
+}
+
+.hour-rain {
+  min-height: 1.2em;
+  font-size: 0.75rem;
+  color: #9fd3ff;
+}
+
+/* ========== 5-day forecast ========== */
+
+.section-title {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--yellow);
+}
+
+.forecast-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.forecast-card {
+  text-align: center;
+  padding: 16px 8px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.forecast-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--yellow);
+}
+
+.forecast-day {
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.forecast-card:hover .weather-emoji {
+  transform: scale(1.15);
+}
+
+.forecast-card .weather-emoji {
+  transition: transform 0.3s;
+}
+
+/* The temperature bar: the grey line is the whole week,
+   the colored part is this day (from its lowest to its highest temperature) */
+.temp-bar {
+  position: relative;
+  height: 6px;
+  margin: 10px 12px 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.temp-bar-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  min-width: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #5ec8ff, var(--yellow), #ff8c42);
+}
+
+.forecast-description {
+  text-transform: capitalize;
+  font-size: 0.85rem;
+  min-height: 2.4em;
+}
+
+.forecast-temps {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.forecast-temps .max {
+  font-weight: 700;
+}
+
+.forecast-temps .min {
+  color: var(--text-soft);
+}
+
+/* ========== Footer ========== */
+
+.app-footer {
+  width: fit-content;
+  align-self: center; /* in the middle of the column */
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--glass);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.app-footer a {
+  color: var(--yellow);
+}
+
+/* ========== Animations ========== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ========== Responsive (tablets and phones) ========== */
+
+/* Laptops and smaller: the header goes a little lower, under the small sun */
+@media (max-width: 1300px) {
+  .app-header {
+    margin-top: 66px;
+  }
+}
+
+@media (max-width: 768px) {
+  .details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .extra-row {
+    grid-template-columns: 1fr; /* one card under the other */
+  }
+
+  .forecast-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+
+  .app-header h1 {
+    font-size: 1.2rem;
+    white-space: nowrap; /* "Weather Forecast" on one line */
+  }
+
+  .unit-toggle button {
+    padding: 6px 10px;
+  }
+
+  /* Less space between the boxes of the first screen */
+  .container.container-welcome {
+    gap: 24px;
+  }
+
+  /* The recent cities stay on one line and scroll sideways */
+  .recent-searches {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none; /* hide the scrollbar line, the finger still scrolls */
+  }
+
+  .recent-searches .chip,
+  .recent-title {
+    flex-shrink: 0; /* do not make the buttons smaller */
+  }
+
+  /* The 3 boxes of the first screen stay in one row */
+  .welcome-features {
+    gap: 10px;
+  }
+
+  .welcome-features div {
+    padding: 10px 6px;
+    font-size: 0.75rem;
+  }
+
+  .current-main {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .city-name {
+    font-size: 1.6rem;
+  }
+
+  .welcome {
+    padding: 32px 16px;
+  }
+
+  .welcome h2 {
+    font-size: 1.5rem;
+  }
+
+  .min-max {
+    text-align: center;
+  }
+
+  .temperature {
+    font-size: 3.5rem;
+  }
+
+  .forecast-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 5 days in 2 columns: the last day takes the whole row, so it is not alone */
+  .forecast-card:last-child {
+    grid-column: span 2;
+  }
+
+  /* On small phones the location button only shows the 📍 icon */
+  .btn-text {
+    display: none;
+  }
+
+  .btn {
+    padding: 12px 14px;
+  }
+}
+
+/* Short screens (a laptop at 100% zoom): the first screen is more compact,
+   so everything fits, also the copyright box at the bottom */
+@media (max-height: 800px) {
+  .app {
+    padding-top: 16px;
+  }
+
+  .container.container-welcome {
+    gap: 24px;
+  }
+
+  /* No space above the cloud: the welcome part goes up */
+  .welcome {
+    padding: 0 16px;
+  }
+
+  .welcome-icon {
+    font-size: 4.2rem;
+  }
+
+  /* More space between the parts of the welcome */
+  .welcome h2 {
+    margin: 16px 0 10px;
+    font-size: 1.8rem;
+  }
+
+  .welcome-cities {
+    margin-top: 24px;
+  }
+
+  .welcome-features {
+    margin-top: 32px;
+    padding-top: 32px;
+  }
+
+  .welcome-features div {
+    padding: 10px;
+  }
+
+  .welcome-features span {
+    font-size: 1.4rem;
+  }
+}
+
+/* Very small phones (320px) */
+@media (max-width: 360px) {
+  .app {
+    padding: 16px 10px 72px;
+  }
+
+  .app-header h1 {
+    font-size: 1rem;
+  }
+}

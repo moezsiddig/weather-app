@@ -1,0 +1,53 @@
+/* Base styles for the whole page */
+
+/* The Sora font from Google Fonts (same font as my personal website).
+   @import must be at the top of the file. */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300..800&display=swap');
+
+/* The colors of the app, in one place (same yellow and black as my other projects) */
+:root {
+  --yellow: #ffd700;
+  --yellow-dark: #e6c200;
+  --black: #0b0b0b;
+  --red: #ff7043; /* the orange-red of "Web" on my personal website (°C / °F toggle, the current hour) */
+  --glass: rgba(32, 54, 90, 0.94); /* navy, almost solid: it matches the blue sky, and stands out on the black night sky */
+  --glass-light: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.1); /* a very light border, almost invisible */
+  --text: #ffffff;
+  --text-soft: #cfcfcf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* If Sora does not load, the browser uses the next font in the list */
+  font-family: 'Sora', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--black);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Buttons and inputs do not take the font of the page by default */
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

@@ -1,0 +1,163 @@
+# Weather Forecast App
+
+[![CI](https://github.com/moezsiddig/weather-app/actions/workflows/ci.yml/badge.svg)](https://github.com/moezsiddig/weather-app/actions/workflows/ci.yml)
+
+A responsive weather app built with **React** and the **OpenWeatherMap API**. Search any city, or use your location, to see the weather right now, the next 24 hours and the next 5 days, in Celsius or Fahrenheit. The sky behind the app changes with the weather and the local time of the city.
+
+Built for the Deployment module of my Software Development Bootcamp.
+
+**Live site:** https://YOUR-APP-NAME.onrender.com
+
+## Highlights
+
+- **Search:** by city name (`Toronto` or `Paris, FR`), with a check before the request: the name cannot be empty, too short, or contain numbers.
+- **My location:** uses the browser's location and searches by coordinates.
+- **Current weather:** temperature, description, feels like, high and low, humidity, pressure, visibility, clouds, and the local time of the city (not the time on my computer).
+- **Wind:** an arrow turns to show where the wind blows, with the direction written as N, NE, E...
+- **Sunrise and sunset:** a half circle with the sun at its real place right now, the part of the day that has passed, and the length of the day. At night the moon takes its place.
+- **Tip of the day:** a short advice from the weather and the temperature (umbrella, warm jacket, drink water...).
+- **Next 24 hours:** the temperature every 3 hours with the chance of rain. The coldest hour is blue and the warmest is orange.
+- **5-day forecast:** the API gives one reading every 3 hours (40 readings), so the app groups them by day and keeps the lowest and highest temperature of each day. A coloured bar compares the 5 days.
+- **Celsius / Fahrenheit:** asks the API again in the new units. The old data stays on the page, faded, until the new data arrives, so the page does not jump.
+- **Recent searches:** the last 5 cities are saved in the browser (`localStorage`) and stay after a refresh.
+- **Animated sky:** clear day, clear night with the moon and stars, moving clouds, rain, lightning, falling snow and fog. Made with CSS `@keyframes` and React `map()`, no library. The animations stop when the "reduce motion" setting is on.
+- **First screen:** black, gold and the orange-red of my personal website.
+- **Responsive:** tested at 320px and 375px (phone), 768px (tablet), 1024px, 1280px and 1900px (computer), and on short laptop screens.
+
+## Error handling
+
+| Situation | Message shown to the user |
+| --- | --- |
+| Empty search | Please enter a city name. |
+| One letter only | The city name is too short. |
+| City name with numbers | A city name cannot contain numbers. |
+| City not found (404) | City not found. Please check the spelling and try again (example: Paris or Paris, FR). |
+| API key not valid or not active yet (401) | The API key is not valid or not active yet. New keys can take up to 2 hours to work. |
+| Too many requests (429) | Too many requests in a short time. Please wait a minute and try again. |
+| No internet or server not reachable | Could not connect to the weather service. Please check your internet connection and try again. |
+| Location access denied | We could not get your location. Please allow location access or search by city name. |
+| API key missing in `.env` | The API key is missing. Add VITE_OPENWEATHER_API_KEY to your .env file and restart the app. |
+
+The console stays clean: errors are shown on the page, not printed in the console.
+
+## Built with
+
+| Area | Tools |
+| --- | --- |
+| Front end | React 19 (components, props, `useState`, `useEffect`), Vite |
+| API calls | Axios, `async` / `await`, `Promise.all` |
+| Data | OpenWeatherMap: [Current weather](https://openweathermap.org/current) and [5 day / 3 hour forecast](https://openweathermap.org/forecast5) |
+| Style | CSS3 (Flexbox, Grid, custom properties, keyframe animations, media queries), Sora font from Google Fonts |
+| Code quality | ESLint, Node.js test runner (`node --test`), GitHub Actions |
+| Hosting | Render (Static Site) |
+
+## Run it locally
+
+1. Clone the repository and install the packages:
+
+   ```bash
+   git clone https://github.com/moezsiddig/weather-app.git
+   cd weather-app
+   npm install
+   ```
+
+2. Get a free API key from [OpenWeatherMap](https://home.openweathermap.org/api_keys). A new key can take up to 2 hours to become active.
+
+3. Create a `.env` file in the project folder (you can copy `.env.example`):
+
+   ```
+   VITE_OPENWEATHER_API_KEY=your_api_key_here
+   ```
+
+4. Start the app and open http://localhost:5173
+
+   ```bash
+   npm run dev
+   ```
+
+Other commands:
+
+```
+npm run build     Build the production version in the dist/ folder
+npm run preview   Run the production build locally
+npm run lint      Check the code with ESLint
+npm test          Run the unit tests
+```
+
+## Deployment (Render)
+
+The app has no back end, so it runs on Render as a **Static Site**:
+
+1. **New → Static Site**, then connect the GitHub repository.
+2. **Build Command:** `npm install && npm run build`
+3. **Publish Directory:** `dist`
+4. **Environment Variable:** `VITE_OPENWEATHER_API_KEY` with my API key.
+5. Every push to GitHub deploys the new version.
+
+> **Note:** `.env` is in `.gitignore`, so the key is never on GitHub. On Render it is added as an environment variable. Because this is a front-end only app, the key can still be seen in the browser's network requests. In a bigger project the API calls would go through a small Express back end to hide it.
+
+## Project structure
+
+```
+public/favicon.svg             Sun and cloud icon of the tab
+src/main.jsx                   Starts React
+src/App.jsx                    Keeps the state and connects all the components
+src/App.css                    Styles of the app and the responsive rules
+src/index.css                  Colours, font and base styles
+src/api/weatherApi.js          The only file that calls the API, and the error messages
+src/utils/formatters.js        Small helper functions (time, units, emoji, wind, sun, tip, sky, forecast)
+src/components/
+  SkyBackground.jsx / .css     The animated sky
+  SearchBar.jsx                Search form, input check, "My location" button
+  UnitToggle.jsx               °C / °F buttons
+  RecentSearches.jsx           Last 5 cities
+  Welcome.jsx                  First screen, before the first search
+  CurrentWeather.jsx           Main weather card
+  WeatherDetail.jsx            One small box (Humidity, Wind...)
+  WeatherEmoji.jsx             The weather emoji, used in 3 places
+  SunPath.jsx                  The sun on its path from sunrise to sunset
+  WeatherTip.jsx               Tip of the day
+  HourlyForecast.jsx           Next 24 hours
+  Forecast.jsx                 5-day forecast list
+  ForecastCard.jsx             One day, with its temperature bar
+  Loader.jsx                   Loading spinner
+  ErrorMessage.jsx             Error box
+test/formatters.test.js        Unit tests
+.github/workflows/ci.yml       Lint, tests and build on every push
+.env.example                   The variable the app needs (without the real key)
+REFLECTION.md                  What I learned
+```
+
+## Code organization
+
+- **`App.jsx`** is the only component that keeps the main state (`weather`, `forecast`, `hourly`, `units`, `loading`, `error`, `lastLocation`, `recentCities`). It sends the data down with **props**, and the components send the user's actions back up with **callback functions** (`onSearch`, `onChange`, `onSelect`...).
+- **The other components** only show data, so they stay small. `SearchBar` is the only one with its own state: the text in the input and its error message.
+- **`api/weatherApi.js`** is the only file that talks to the API. The current weather and the forecast are asked for at the same time with `Promise.all`.
+- **`utils/formatters.js`** has small functions without React, so they are easy to test.
+- **`useEffect`** saves the recent cities in `localStorage` every time the list changes.
+
+## Tests
+
+The 10 unit tests (`npm test`) check the helper functions: the local time of a city, the unit labels, the type of sky, the weather emoji, the wind direction, the position of the sun, the tip of the day, and the grouping of the forecast by day. GitHub Actions runs ESLint, the tests and the build on every push and pull request.
+
+## Additional notes
+
+What I learned, the challenges I faced, and what I would do differently are in [REFLECTION.md](REFLECTION.md).
+
+## Other projects
+
+- **Interactive Portfolio:** my personal website with a self-building spider web drawn on Canvas. [Live](https://moezsiddig.github.io/Interactive_personal_website/) · [Code](https://github.com/moezsiddig/Interactive_personal_website)
+- **Notes App:** full-stack note-taking app with Node.js, Express, MongoDB and Passport.js. [Live](https://notes-app-7cb8.onrender.com) · [Code](https://github.com/moezsiddig/notes-app)
+- **Prophets Family Tree:** family tree data structure with Breadth-First Search. [Live](https://moezsiddig.github.io/family-tree-project/) · [Code](https://github.com/moezsiddig/family-tree-project)
+
+## Credits
+
+- Weather data from [OpenWeather](https://openweathermap.org/).
+- [Sora](https://fonts.google.com/specimen/Sora) font from Google Fonts (SIL Open Font License).
+
+## Author
+
+**Abdel Moez Mohammed (Moez Siddig)**, Full-Stack Web Developer, Ottawa, Canada.
+Software Development Bootcamp, Circuit Stream (2026–2027).
+
+[LinkedIn](https://www.linkedin.com/in/abdel-moez-mohammed-96880836b/) · [GitHub](https://github.com/moezsiddig)
