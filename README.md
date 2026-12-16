@@ -6,7 +6,7 @@ A responsive weather app built with **React** and the **OpenWeatherMap API**. Se
 
 Built for the Deployment module of my Software Development Bootcamp.
 
-**Live site:** https://YOUR-APP-NAME.onrender.com
+**Live site:** https://weather-app-3e1h.onrender.com
 
 ## Highlights
 
