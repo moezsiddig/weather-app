@@ -6,9 +6,11 @@ import {
   formatTime,
   getUnitLabels,
   getSkyType,
-  getWeatherEmoji,
+  getWeatherIcon,
+  getMoonPhase,
   getWindDirection,
   getSunProgress,
+  getNightProgress,
   getWeatherTip,
   groupForecastByDay,
 } from '../src/utils/formatters.js';
@@ -84,11 +86,20 @@ test('groupForecastByDay returns 5 days and skips today when there are 6', () =>
   assert.strictEqual(days[4].date, '2026-12-11');
 });
 
-test('getWeatherEmoji uses the icon code and the time of day', () => {
-  assert.strictEqual(getWeatherEmoji('01d'), '☀️');
-  assert.strictEqual(getWeatherEmoji('01n'), '🌙');
-  assert.strictEqual(getWeatherEmoji('13d'), '❄️');
-  assert.strictEqual(getWeatherEmoji('99d'), '🌡️'); // unknown code
+test('getWeatherIcon uses the icon code and the time of day', () => {
+  assert.strictEqual(getWeatherIcon('01d'), 'sun');
+  assert.strictEqual(getWeatherIcon('02d'), 'sun-cloud');
+  assert.strictEqual(getWeatherIcon('02n'), 'cloud');
+  assert.strictEqual(getWeatherIcon('13d'), 'snow');
+  assert.strictEqual(getWeatherIcon('99d'), 'cloud'); // unknown code
+});
+
+test('getMoonPhase finds the phase of the moon', () => {
+  // 27 December 2023 was a full moon, 11 January 2024 a new moon
+  assert.strictEqual(getMoonPhase(Date.parse('2023-12-27T00:00Z') / 1000), 4);
+  assert.strictEqual(getMoonPhase(Date.parse('2024-01-11T12:00Z') / 1000), 0);
+  // A clear night shows the moon of that night
+  assert.strictEqual(getWeatherIcon('01n', Date.parse('2023-12-27T00:00Z') / 1000), 'moon-4');
 });
 
 test('getWindDirection turns degrees into N, E, S, W...', () => {
@@ -105,12 +116,21 @@ test('getSunProgress is between 0 and 1 in the day, null at night', () => {
   assert.strictEqual(getSunProgress(250, 100, 200), null);
 });
 
+test('getNightProgress is between 0 and 1 at night, null in the day', () => {
+  const sunrise = 6 * 3600; // 6:00
+  const sunset = 18 * 3600; // 18:00, so the night is 12 hours
+  assert.strictEqual(getNightProgress(21 * 3600, sunrise, sunset), 0.25); // 21:00, 3 hours after sunset
+  assert.strictEqual(getNightProgress(24 * 3600, sunrise, sunset), 0.5); // midnight
+  assert.strictEqual(getNightProgress(3 * 3600, sunrise, sunset), 0.75); // 3:00 in the morning
+  assert.strictEqual(getNightProgress(12 * 3600, sunrise, sunset), null); // midday
+});
+
 test('getWeatherTip gives advice from the weather and the temperature', () => {
-  assert.strictEqual(getWeatherTip('Rain', 15, 'metric').emoji, '☂️');
-  assert.strictEqual(getWeatherTip('Clear', -5, 'metric').emoji, '🧣');
-  assert.strictEqual(getWeatherTip('Clear', 25, 'metric').emoji, '😎');
+  assert.strictEqual(getWeatherTip('Rain', 15, 'metric').image, 'umbrella');
+  assert.strictEqual(getWeatherTip('Clear', -5, 'metric').image, 'hat-mittens');
+  assert.strictEqual(getWeatherTip('Clear', 25, 'metric').image, 'sunglasses');
   // 95°F is 35°C, so it is very hot
-  assert.strictEqual(getWeatherTip('Clear', 95, 'imperial').emoji, '🥵');
+  assert.strictEqual(getWeatherTip('Clear', 95, 'imperial').image, 'water');
 });
 
 test('groupForecastByDay always uses the day icon for a day card', () => {

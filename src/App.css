@@ -29,27 +29,27 @@
   margin-top: 40px;
 }
 
-/* On the black first screen, the small boxes are black and gold too */
+/* On the first screen, the small boxes are see-through black, like inside the app */
 .container-welcome .chip,
 .container-welcome .recent-title,
 .container-welcome .unit-toggle,
 .container-welcome .app-footer {
-  background: var(--black);
-  border: 1px solid rgba(255, 215, 0, 0.35);
+  background: var(--glass);
+  border: 1px solid transparent;
 }
 
 .container-welcome .chip:hover:not(:disabled) {
-  background: var(--yellow);
+  background: var(--red);
 }
 
-/* ========== Black glass card (used by many components) ========== */
+/* ========== Card (used by many components) ========== */
 
 .card {
-  background: var(--glass);
-  border: 1px solid var(--border);
+  /* no box: the weather photo behind is part of the design,
+     so the text sits on the photo with a dark shadow to stay easy to read */
+  background: transparent;
   border-radius: 20px;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
   animation: fadeInUp 0.5s ease both;
 }
 
@@ -68,6 +68,14 @@
   font-size: 2rem;
   color: var(--yellow);
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* The Earth before the title. "em" = the size of the title text, so it grows and shrinks with it */
+.logo-icon {
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.25em;
+  filter: drop-shadow(0 0 8px rgba(120, 170, 255, 0.6)); /* the blue light of the air */
 }
 
 /* ========== °C / °F toggle ========== */
@@ -92,8 +100,8 @@
 }
 
 .unit-toggle button.active {
-  background: var(--red);
-  color: var(--text);
+  background: rgba(255, 255, 255, 0.2); /* a lighter see-through circle */
+  color: var(--yellow);
 }
 
 /* ========== Search bar ========== */
@@ -103,7 +111,7 @@
   align-items: center;
   gap: 8px;
   padding: 6px 6px 6px 18px;
-  background: #ffffff; /* a white bar, so it stands out on every sky */
+  background: var(--glass); /* see-through black, like the other boxes */
   border: 2px solid transparent;
   border-radius: 999px; /* a pill */
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
@@ -126,11 +134,11 @@
   font-size: 1.05rem;
   border: none;
   background: transparent; /* the bar gives the color */
-  color: var(--black);
+  color: var(--text);
 }
 
 .search-row input::placeholder {
-  color: #6b7280; /* grey */
+  color: rgba(255, 255, 255, 0.65); /* light grey */
 }
 
 .search-row input:focus {
@@ -141,16 +149,16 @@
   border-radius: 999px;
 }
 
-/* In the white bar, "My location" has no background, only a line around it,
+/* "My location" has no background, only a white line around it,
    so it looks different from the yellow "Search" button next to it */
 .search-row .btn-secondary {
   background: transparent;
-  color: var(--black);
-  border: 2px solid var(--black);
+  color: var(--text);
+  border: 2px solid rgba(255, 255, 255, 0.7);
 }
 
 .search-row .btn-secondary:hover:not(:disabled) {
-  background: #f1f1f1; /* a very light grey */
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .btn {
@@ -220,30 +228,30 @@
 }
 
 .chip:hover:not(:disabled) {
-  background: var(--yellow);
-  color: var(--black);
+  background: var(--red);
+  color: var(--text);
 }
 
-/* The recent cities: yellow with black text, on every page */
+/* The recent cities: see-through black with white text, red on hover, on every page */
 .recent-searches .chip,
 .container-welcome .recent-searches .chip {
-  background: var(--yellow);
-  border: 1px solid var(--yellow);
-  color: var(--black);
+  background: var(--glass);
+  border: 1px solid transparent;
+  color: var(--text);
   font-weight: 700;
 }
 
-/* "Clear" is white, so it looks different from the cities */
+/* "Clear" has a dashed line, so it looks different from the cities */
 .recent-searches .chip-clear,
 .container-welcome .recent-searches .chip-clear {
-  background: #ffffff;
-  border: 1px dashed var(--black);
+  border: 1px dashed rgba(255, 255, 255, 0.6);
 }
 
 .recent-searches .chip:hover:not(:disabled),
 .container-welcome .recent-searches .chip:hover:not(:disabled) {
-  background: #ffffff;
-  border-color: #ffffff;
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--text);
 }
 
 /* ========== Error message ========== */
@@ -302,11 +310,6 @@
   animation: fadeInUp 0.5s ease both;
 }
 
-.welcome-icon {
-  font-size: 5.5rem;
-  animation: float 3s ease-in-out infinite;
-}
-
 .welcome h2 {
   margin: 16px 0 10px;
   font-size: 2rem;
@@ -322,7 +325,7 @@
   margin: 24px 0 0;
 }
 
-/* The line above the 3 boxes: from gold to red */
+/* The line above the 3 boxes: see-through black, like the boxes */
 .welcome-features::before {
   content: '';
   position: absolute;
@@ -331,7 +334,7 @@
   right: 0;
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(to right, var(--yellow), var(--red));
+  background: var(--glass);
 }
 
 /* The city buttons of the welcome screen */
@@ -340,17 +343,18 @@
   text-shadow: none;
 }
 
-/* Yellow buttons with black text (white on hover).
-   ".container-welcome" is written too, so this wins over the black small boxes above */
+/* See-through black buttons with white text, red on hover.
+   ".container-welcome" is written too, so this wins over the small boxes above */
 .container-welcome .city-chip {
-  background: var(--yellow);
-  border: 1px solid var(--yellow);
-  color: var(--black);
+  background: var(--glass);
+  border: 1px solid transparent;
+  color: var(--text);
 }
 
 .container-welcome .city-chip:hover:not(:disabled) {
-  background: #ffffff;
-  border-color: #ffffff;
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--text);
 }
 
 /* The 3 things the app can do */
@@ -370,19 +374,17 @@
   flex: 1 1 90px; /* 3 boxes in one row, also on phones */
   padding: 12px;
   border-radius: 12px;
-  /* White boxes with black text: clean, and different from the yellow buttons */
-  background: #ffffff;
-  color: var(--black);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  /* See-through black, like the small boxes inside the app (Humidity, Wind...) */
+  background: var(--glass-light);
   font-size: 0.85rem;
   font-weight: 700;
-  text-shadow: none;
 }
 
 .welcome-features span {
   display: block;
   font-size: 1.6rem;
   margin-bottom: 4px;
+  text-shadow: none; /* no dark copy behind the emoji */
 }
 
 /* ========== Current weather ========== */
@@ -420,28 +422,40 @@
   align-items: center;
 }
 
-/* ----- Weather emoji (main card, next 24 hours, 5 days) ----- */
+/* ----- Weather icon (next 24 hours, 5 days) ----- */
 
-.weather-emoji {
+.weather-icon {
   display: inline-block;
-  line-height: 1;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
 }
 
-.emoji-large {
-  font-size: 5.5rem;
-  margin-right: 12px;
-  animation: float 4s ease-in-out infinite;
+.icon-medium {
+  width: 72px;
+  height: 72px;
+  margin: 4px 0;
 }
 
-.emoji-medium {
-  font-size: 2.6rem;
-  margin: 8px 0;
+.icon-small {
+  width: 52px;
+  height: 52px;
+  margin: 2px 0;
 }
 
-.emoji-small {
-  font-size: 1.8rem;
-  margin: 6px 0;
+/* A soft motion for each type of icon (see WeatherIcon.jsx) */
+.motion-spin {
+  animation: spin 40s linear infinite;
+}
+
+.motion-drift {
+  animation: iconDrift 4s ease-in-out infinite alternate;
+}
+
+.motion-glow {
+  animation: moonGlow 4s ease-in-out infinite;
+}
+
+.motion-flash {
+  animation: iconFlash 5s infinite;
 }
 
 /* The wind arrow turns to show the wind direction */
@@ -462,8 +476,8 @@
 .temperature span {
   font-size: 2rem;
   vertical-align: top;
-  color: var(--yellow);
-  text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+  color: var(--red); /* °C or °F in red, like the welcome title */
+  text-shadow: 0 0 12px rgba(255, 112, 67, 0.6);
 }
 
 .min-max {
@@ -527,55 +541,87 @@
   animation-delay: 0.15s;
 }
 
-/* The box is half as tall as the circle, and hides the bottom half */
+/* The sun moves inside this box, on a half circle over the Earth. The box is on the left, under the title.
+   The box is 20px bigger than the circle on each side, so the sun is never cut at the edges.
+   The center of the circle is 50px above the bottom, so the whole Earth fits under it. */
 .sun-arc-box {
   position: relative;
-  width: 220px;
-  height: 110px;
-  margin: 0 auto;
-  overflow: hidden;
+  width: 260px;
+  height: 180px;
+  margin-top: 16px; /* space between the title and the top of the path */
 }
 
-.sun-arc {
+/* The whole Earth, in the center of the circle */
+.earth {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  border: 2px dashed rgba(255, 215, 0, 0.6);
+  left: 50%;
+  bottom: 2px;
+  width: 96px;
+  height: 96px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 12px rgba(120, 170, 255, 0.55)); /* the blue light of the air */
 }
 
 /* The arm goes from the left edge to the center of the circle (bottom middle).
    It turns around its right end (the center), like the hand of a clock. */
 .sun-arm {
   position: absolute;
-  bottom: 0;
-  left: 0;
+  bottom: 50px; /* the center of the Earth */
+  left: 20px;
   width: 110px;
   height: 2px;
   transform-origin: right center;
   transition: transform 1.2s ease;
+  /* when the card opens, the arm starts flat (the horizon) and rises to its place */
+  animation: riseFromHorizon 1.8s ease-out both;
 }
 
 .sun-dot {
   position: absolute;
-  left: -14px;
-  top: -14px;
-  font-size: 1.6rem;
-  line-height: 1;
-  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.9));
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px; /* the picture already has the light around the sun */
+  /* the picture turns the other way at the same time, so it stays straight */
+  animation: riseFromHorizon 1.8s ease-out both;
 }
 
-.moon-dot {
+/* The moon is a bit bigger than the sun. Like the real moon at night,
+   it is a little soft, with a wide and light glow around it */
+.sun-dot.moon-on-path {
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 3px rgba(255, 250, 230, 0.6)) drop-shadow(0 0 16px rgba(200, 215, 255, 0.35));
+}
+
+/* The soft light around the Earth: its color changes with the time of day.
+   An oval that fades to nothing before its edges ("closest-side"). */
+.sun-arc-box::before {
+  content: '';
   position: absolute;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
-  font-size: 2.2rem;
+  left: 30px;
+  right: 30px;
+  bottom: 0;
+  height: 100px;
+}
+
+.horizon-golden::before {
+  background: radial-gradient(closest-side, rgba(255, 120, 40, 0.55), transparent);
+}
+
+.horizon-day::before {
+  background: radial-gradient(closest-side, rgba(255, 215, 0, 0.25), transparent);
+}
+
+.horizon-night::before {
+  background: radial-gradient(closest-side, rgba(110, 150, 255, 0.3), transparent);
 }
 
 .sun-times {
+  max-width: 260px; /* the same width as the sun path, so the times are under its two ends */
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -596,6 +642,8 @@
 }
 
 .day-length {
+  max-width: 260px; /* under the Earth, in the middle of the sun path */
+  margin-top: 6px;
   text-align: center;
   font-size: 0.8rem;
   font-weight: 400;
@@ -613,11 +661,20 @@
   text-align: left;
 }
 
-/* margin auto (top and bottom) keeps the tip in the middle of the card */
-.tip-emoji {
-  margin-top: auto;
-  font-size: 3.5rem;
-  animation: float 3s ease-in-out infinite;
+/* The emojis don't need the dark text shadow of the card:
+   on an emoji it looks like a second, dark copy behind it */
+.detail-icon {
+  text-shadow: none;
+}
+
+/* A real photo with no background, so it sits on the sky.
+   margin auto (top and bottom) keeps the tip in the middle of the card */
+.tip-photo {
+  margin: auto auto 0; /* auto on the left and right puts it in the middle */
+  width: 130px;
+  height: 130px;
+  object-fit: contain; /* the whole picture, without stretching it */
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); /* a soft shadow under the shape */
 }
 
 .tip-text {
@@ -717,6 +774,7 @@
   padding: 4px 14px;
   border-radius: 999px;
   background: var(--glass);
+  border: 1px solid var(--red); /* a thin red line around "Next 24 Hours" and "5-Day Forecast" */
   color: var(--yellow);
 }
 
@@ -742,12 +800,12 @@
   color: var(--yellow);
 }
 
-.forecast-card:hover .weather-emoji {
-  transform: scale(1.15);
+.forecast-card:hover .weather-icon {
+  scale: 1.15; /* "scale" and not "transform", so it works with the motion of the icon */
 }
 
-.forecast-card .weather-emoji {
-  transition: transform 0.3s;
+.forecast-card .weather-icon {
+  transition: scale 0.3s;
 }
 
 /* The temperature bar: the grey line is the whole week,
@@ -838,13 +896,49 @@
   }
 }
 
-@keyframes float {
+/* Only "from": the browser moves from 0deg to the place written in the style of the element */
+@keyframes riseFromHorizon {
+  from {
+    transform: rotate(0deg);
+  }
+}
+
+/* The cloud moves 3px to the left and to the right */
+@keyframes iconDrift {
+  from {
+    transform: translateX(-3px);
+  }
+  to {
+    transform: translateX(3px);
+  }
+}
+
+/* The light around the moon grows and gets smaller */
+@keyframes moonGlow {
   0%,
   100% {
-    transform: translateY(0);
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.25));
   }
   50% {
-    transform: translateY(-10px);
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.7));
+  }
+}
+
+/* Most of the time nothing happens, then a quick bright flash */
+@keyframes iconFlash {
+  0%,
+  88%,
+  100% {
+    filter: brightness(1);
+  }
+  90% {
+    filter: brightness(1.8);
+  }
+  92% {
+    filter: brightness(1);
+  }
+  94% {
+    filter: brightness(1.5);
   }
 }
 
@@ -969,10 +1063,6 @@
     padding: 0 16px;
   }
 
-  .welcome-icon {
-    font-size: 4.2rem;
-  }
-
   /* More space between the parts of the welcome */
   .welcome h2 {
     margin: 16px 0 10px;
@@ -1005,5 +1095,12 @@
 
   .app-header h1 {
     font-size: 1rem;
+  }
+}
+
+/* If the user asked the system for less motion, the icons stay still */
+@media (prefers-reduced-motion: reduce) {
+  .weather-icon {
+    animation: none;
   }
 }

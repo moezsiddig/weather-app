@@ -89,14 +89,21 @@ clear error message on the page.
   night icon to readings at night. Now the day cards always show the day icon.
 - On mobile, some text was not centered. I fixed it with a media query.
 
-**Challenge 6: The animated sky**
+**Challenge 6: From a drawn sky to real photos**
 
-I wanted the background to change with the weather and the time: sun, moon,
-stars, clouds, rain and snow. I made it only with CSS `@keyframes`, `position`
-and gradients, which we learned in the CSS labs. My first idea was to use
-`Math.random()` to place the rain drops, but React components should give the
-same result every time they render. So I used a simple calculation with the
+My first version drew the sky with CSS only: a sun, a moon, stars, clouds, rain
+and snow made with `@keyframes`, `position` and gradients. My first idea was to
+use `Math.random()` to place the rain drops, but React components should give
+the same result every time they render. So I used a simple calculation with the
 index of each drop to spread them across the screen.
+
+Later I wanted the app to look more real, so I changed the background to a real
+photo for each weather, day and night (12 photos). The class names from
+`getSkyType()` choose the photo in CSS, and a dark layer on top keeps the text
+easy to read. I kept only the rain, snow, lightning and fog animations on top of
+the photo, and I removed the code of the drawn sun, moon, stars and clouds,
+because the photos already have them. I also made the boxes see-through black
+instead of navy, so the photo can be seen behind them.
 
 **Challenge 7: The page jumped when I changed °C / °F**
 
@@ -126,6 +133,27 @@ the end I used the colours of my personal website: black, gold and the
 orange-red, with the Sora font. Changing a colour was easy because all the
 colours are CSS variables in one place (`:root`).
 
+**Challenge 10: Real icons and the sun around the Earth**
+
+I replaced the emojis with real pictures: the sun, the moon and the Earth are
+NASA photos (public domain), and the cloud icons come from a photo of a real
+cloud. Each picture needed a transparent background, so it does not look like
+a picture on top of a picture.
+
+In the Sunrise & Sunset card, the sun turns around the Earth with
+`transform: rotate()`. The angle comes from the part of the day that has passed.
+At night the moon takes its place, and I calculate the phase of the moon from
+the number of days since a known new moon (one moon cycle is about 29.5 days).
+A `setInterval` inside `useEffect` moves the sun every minute, and I clear it
+when the component is removed. I added unit tests for the moon phase and for
+the night progress.
+
+**Challenge 11: Giving credit**
+
+All the photos are free photos from Pexels, Pixabay and NASA. I wrote the name
+of each photographer in the README, because using someone's work means giving
+them credit.
+
 ## What I Would Do Differently
 
 1. **Test with many cities from the beginning** — cities in other time zones
@@ -149,6 +177,8 @@ colours are CSS variables in one place (`:root`).
   endpoints and their data
 - **Browser Developer Tools** — the Network tab to see the API responses, and
   the Console to check for errors
+- **Pexels, Pixabay and NASA** — for the free photos of the weather, the tips,
+  the sun, the moon and the Earth
 
 ## Conclusion
 

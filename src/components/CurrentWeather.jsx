@@ -1,5 +1,4 @@
 import WeatherDetail from './WeatherDetail.jsx';
-import WeatherEmoji from './WeatherEmoji.jsx';
 import { formatTime, formatLongDate, getUnitLabels, getWindDirection } from '../utils/formatters.js';
 
 const CurrentWeather = ({ weather, units }) => {
@@ -35,7 +34,6 @@ const CurrentWeather = ({ weather, units }) => {
         </div>
 
         <div className="temperature-box">
-          <WeatherEmoji icon={weather.weather[0].icon} description={weather.weather[0].description} size="emoji-large" />
           <p className="temperature">
             {Math.round(weather.main.temp)}
             <span>{labels.temp}</span>

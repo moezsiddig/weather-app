@@ -1,4 +1,4 @@
-import WeatherEmoji from './WeatherEmoji.jsx';
+import WeatherIcon from './WeatherIcon.jsx';
 import { getUnitLabels } from '../utils/formatters.js';
 
 const ForecastCard = ({ day, units, index, weekMin, weekMax }) => {
@@ -15,7 +15,7 @@ const ForecastCard = ({ day, units, index, weekMin, weekMax }) => {
     // Each card starts its animation a little later than the one before it
     <div className="forecast-card card" style={{ animationDelay: `${index * 0.1}s` }}>
       <p className="forecast-day">{day.dayName}</p>
-      <WeatherEmoji icon={day.icon} description={day.description} size="emoji-medium" />
+      <WeatherIcon icon={day.icon} description={day.description} size="icon-medium" />
       <p className="forecast-description">{day.description}</p>
 
       <div className="temp-bar">

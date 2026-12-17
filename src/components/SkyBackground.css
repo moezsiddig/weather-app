@@ -4,135 +4,95 @@
   position: fixed; /* stays in place when the page scrolls */
   inset: 0; /* top: 0; right: 0; bottom: 0; left: 0; */
   z-index: 0;
-  overflow: hidden; /* hide the drops and clouds outside the screen */
+  overflow: hidden; /* hide the drops and flakes outside the screen */
   pointer-events: none; /* clicks go through the sky to the buttons */
   animation: skyFadeIn 1s ease both;
 }
 
-/* ----- Sky colors: day ----- */
+/* ----- A photo for each weather, day and night -----
+   The class names come from getSkyType(): sky-day / sky-night and sky-clear, sky-rain...
+   The first layer is a dark shade, so the boxes and text stay easy to read.
+   The color at the end shows while the photo is loading. */
+
+.sky {
+  --sky-shade: rgba(0, 0, 0, 0.3);
+}
 
 .sky-day.sky-clear {
-  background: linear-gradient(to bottom, #2f8fe0, #7cc4f5 60%, #d6efff);
+  background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/day-clear.jpg') center / cover #2f8fe0;
 }
 
 .sky-day.sky-clouds {
-  background: linear-gradient(to bottom, #6f8fae, #a9bdd0 60%, #d3dde6);
+  background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/day-clouds.jpg') center / cover #6f8fae;
 }
 
 .sky-day.sky-rain {
-  background: linear-gradient(to bottom, #3e4f60, #5f7183 60%, #7d8c99);
+  background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/day-rain.jpg') center / cover #3e4f60;
 }
 
 .sky-day.sky-storm {
-  background: linear-gradient(to bottom, #1f2730, #3a4652 60%, #545f69);
+  background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/day-storm.jpg') center / cover #1f2730;
 }
 
 .sky-day.sky-snow {
-  background: linear-gradient(to bottom, #8ea3b8, #c3d0dc 60%, #eef3f7);
+  background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/day-snow.jpg') center / cover #8ea3b8;
 }
 
 .sky-day.sky-mist {
-  background: linear-gradient(to bottom, #8f9aa3, #b9c1c7 60%, #d8dcdf);
+  background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/day-mist.jpg') center / cover #8f9aa3;
 }
 
 /* ----- The first screen (before the first search) -----
-   Black, like the first screen of my personal website, with a soft gold light
-   around the sun (top right). It comes after .sky-day.sky-clear, so it wins. */
+   A black and white photo of a big cloud, the same photo as a cloudy night.
+   It comes after .sky-day.sky-clear, so it wins.
+   The photo is on ::before, so it can grow slowly without moving the rest of the sky. */
 
 .sky.sky-welcome {
-  background: radial-gradient(circle at 85% 15%, rgba(255, 215, 0, 0.12), transparent 40%), #0b0b0b;
+  background: #0b0b0b; /* shows while the photo is loading */
 }
 
-/* ----- Sky colors: night (black, so the boxes stand out) ----- */
-
-.sky-night {
-  background: linear-gradient(to bottom, #000000, #050608 60%, #0d0f13);
-}
-
-.sky-night.sky-rain,
-.sky-night.sky-storm,
-.sky-night.sky-snow,
-.sky-night.sky-mist {
-  background: linear-gradient(to bottom, #000000, #07080a 60%, #121418);
-}
-
-/* ========== Sun and moon ========== */
-
-.sun {
-  position: absolute;
-  top: 3%;
-  right: 3%; /* in the corner, so it does not go behind the boxes */
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff6b0, #ffd700 60%, #f5b800);
-  box-shadow: 0 0 60px 20px rgba(255, 215, 0, 0.55);
-  animation: sunGlow 4s ease-in-out infinite;
-}
-
-/* The moon is a circle with an inner shadow: the shadow draws the crescent shape */
-.moon {
-  position: absolute;
-  top: 4%;
-  right: 4%;
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  box-shadow: inset -22px 10px 0 0 #f6f1d5;
-  filter: drop-shadow(0 0 18px rgba(246, 241, 213, 0.6));
-}
-
-/* ========== Stars ========== */
-
-.star {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #ffffff;
-  animation: twinkle 2.8s ease-in-out infinite;
-}
-
-/* ========== Clouds ========== */
-/* One cloud = one rounded box + two circles on top (::before and ::after) */
-
-.cloud {
-  position: absolute;
-  left: 0;
-  aspect-ratio: 3 / 1; /* the height is always one third of the width */
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 999px;
-  animation: drift linear infinite;
-}
-
-.cloud::before,
-.cloud::after {
+.sky-welcome::before {
   content: '';
   position: absolute;
-  background: inherit; /* same color as the cloud */
-  border-radius: 50%;
+  inset: 0;
+  /* a dark layer on top of the photo, so the text and buttons are easy to read */
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3) 45%, rgba(0, 0, 0, 0.7)),
+    url('../assets/sky/night-clouds.jpg') center / cover;
+  animation: slowZoom 30s ease-in-out infinite alternate;
 }
 
-.cloud::before {
-  width: 40%;
-  aspect-ratio: 1;
-  left: 15%;
-  top: -55%;
+@keyframes slowZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
 }
 
-.cloud::after {
-  width: 48%;
-  aspect-ratio: 1;
-  left: 42%;
-  top: -85%;
+.sky-night.sky-clear {
+  background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/night-clear.jpg') center / cover #000000;
 }
 
-.cloud-dark {
-  background: rgba(95, 105, 118, 0.95);
+.sky-night.sky-clouds {
+  background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/night-clouds.jpg') center / cover #000000;
 }
 
-.sky-night .cloud {
-  background: rgba(70, 78, 92, 0.9);
+.sky-night.sky-rain {
+  background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/night-rain.jpg') center / cover #000000;
+}
+
+.sky-night.sky-storm {
+  background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/night-storm.jpg') center / cover #000000;
+}
+
+.sky-night.sky-snow {
+  background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/night-snow.jpg') center / cover #000000;
+}
+
+.sky-night.sky-mist {
+  background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/night-mist.jpg') center / cover #000000;
 }
 
 /* ========== Rain ========== */
@@ -190,36 +150,6 @@
   }
 }
 
-@keyframes sunGlow {
-  0%,
-  100% {
-    box-shadow: 0 0 60px 20px rgba(255, 215, 0, 0.55);
-  }
-  50% {
-    box-shadow: 0 0 90px 35px rgba(255, 215, 0, 0.75);
-  }
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.2;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* The cloud moves from the left side (outside the screen) to the right side */
-@keyframes drift {
-  from {
-    transform: translateX(-300px);
-  }
-  to {
-    transform: translateX(100vw);
-  }
-}
-
 /* vh = 1% of the screen height, so 110vh is a bit below the bottom of the screen */
 @keyframes rainFall {
   from {
@@ -272,46 +202,10 @@
 
 /* If the user asked the system for less motion, we stop the animations
    and hide the falling rain and snow */
-/* ----- Laptops (up to 1300px): the boxes are close to the corner,
-   so the sun and moon are a little smaller and closer to the edge ----- */
-@media (max-width: 1300px) {
-  .sun {
-    top: 1%;
-    right: 1%;
-    width: 70px;
-    height: 70px;
-  }
-
-  .moon {
-    top: 1%;
-    right: 1%;
-    width: 60px;
-    height: 60px;
-    box-shadow: inset -14px 7px 0 0 #f6f1d5;
-  }
-}
-
-/* ----- Tablets and phones: a smaller sun and moon, so they do not cover the title ----- */
-@media (max-width: 768px) {
-  .sun {
-    top: 1%;
-    right: 2%;
-    width: 60px;
-    height: 60px;
-  }
-
-  .moon {
-    top: 1%;
-    right: 4%;
-    width: 50px;
-    height: 50px;
-    box-shadow: inset -12px 6px 0 0 #f6f1d5;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sky *,
-  .sky {
+  .sky,
+  .sky-welcome::before {
     animation: none;
   }
 

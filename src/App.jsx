@@ -121,13 +121,16 @@ function App() {
 
   return (
     <div className="app">
-      {/* The animated sky behind everything (sun, moon, clouds, rain, snow...) */}
+      {/* The weather photo behind everything, with moving rain, snow, lightning or fog */}
       <SkyBackground weather={weather} />
 
       {/* "container-welcome" (more space) only before the first search */}
       <div className={weather ? 'container' : 'container container-welcome'}>
         <header className="app-header">
-          <h1>🌤️ Weather Forecast</h1>
+          <h1>
+            {/* The real Earth from NASA, the same picture as in the Sunrise & Sunset card */}
+            <img className="logo-icon" src="/icons/earth.png" alt="" /> Weather Forecast
+          </h1>
           <UnitToggle units={units} onChange={handleUnitChange} disabled={loading} />
         </header>
 

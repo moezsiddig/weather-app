@@ -9,9 +9,9 @@
   --yellow: #ffd700;
   --yellow-dark: #e6c200;
   --black: #0b0b0b;
-  --red: #ff7043; /* the orange-red of "Web" on my personal website (°C / °F toggle, the current hour) */
-  --glass: rgba(32, 54, 90, 0.94); /* navy, almost solid: it matches the blue sky, and stands out on the black night sky */
-  --glass-light: rgba(255, 255, 255, 0.08);
+  --red: #ff7043; /* the orange-red of "Web" on my personal website (the welcome title, °C / °F, the section titles, the buttons on hover, the current hour) */
+  --glass: rgba(0, 0, 0, 0.45); /* see-through black for the small pills, so the weather photo shows */
+  --glass-light: rgba(0, 0, 0, 0.3); /* the small boxes inside (Humidity, Wind, hours...) */
   --border: rgba(255, 255, 255, 0.1); /* a very light border, almost invisible */
   --text: #ffffff;
   --text-soft: #cfcfcf;

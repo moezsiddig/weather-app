@@ -1,4 +1,4 @@
-import WeatherEmoji from './WeatherEmoji.jsx';
+import WeatherIcon from './WeatherIcon.jsx';
 import { getUnitLabels } from '../utils/formatters.js';
 
 // The next 24 hours, one card every 3 hours. On small screens the list scrolls sideways.
@@ -35,7 +35,7 @@ const HourlyForecast = ({ hours, units }) => {
         {hours.map((hour, index) => (
           <div key={hour.time + index} className="hour-item">
             <p className="hour-time">{index === 0 ? 'Now' : hour.time}</p>
-            <WeatherEmoji icon={hour.icon} description={hour.description} size="emoji-small" />
+            <WeatherIcon icon={hour.icon} time={hour.dt} description={hour.description} size="icon-small" />
             <p className={`hour-temp ${getTempClass(temps[index])}`}>
               {temps[index]}
               {labels.temp}

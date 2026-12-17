@@ -2,7 +2,6 @@ import './SkyBackground.css';
 import { getSkyType } from '../utils/formatters.js';
 
 // How many small elements we draw for each effect
-const STAR_COUNT = 40;
 const RAIN_COUNT = 60;
 const SNOW_COUNT = 45;
 const FOG_COUNT = 3;
@@ -24,21 +23,11 @@ const spread = (i, step) => (i * step) % 100;
 
 const SkyBackground = ({ weather }) => {
   const sky = getSkyType(weather);
-  const isDay = sky.time === 'day';
   const condition = sky.condition;
 
-  const showSun = isDay && (condition === 'clear' || condition === 'clouds');
-  const showMoon = !isDay && (condition === 'clear' || condition === 'clouds');
-  const showStars = !isDay && condition === 'clear';
+  // The photo already has the sun, the moon, the stars and the clouds,
+  // so we only draw the things that move: rain, snow, lightning and fog
   const showRain = condition === 'rain' || condition === 'storm';
-  const darkClouds = condition === 'rain' || condition === 'storm';
-
-  let cloudCount = 0;
-  if (condition === 'clouds') {
-    cloudCount = 4;
-  } else if (condition === 'rain' || condition === 'snow' || condition === 'storm') {
-    cloudCount = 5;
-  }
 
   return (
     // A new key when the weather type changes makes the sky fade in again
@@ -48,35 +37,6 @@ const SkyBackground = ({ weather }) => {
       className={`sky sky-${sky.time} sky-${condition} ${weather ? '' : 'sky-welcome'}`}
       aria-hidden="true"
     >
-      {showStars &&
-        makeList(STAR_COUNT).map((i) => (
-          <span
-            key={i}
-            className="star"
-            style={{
-              left: `${spread(i, 37)}%`,
-              top: `${spread(i, 53) * 0.6}%`, // only in the top 60% of the sky
-              animationDelay: `${(i % 7) * 0.4}s`,
-            }}
-          ></span>
-        ))}
-
-      {showSun && <div className="sun"></div>}
-      {showMoon && <div className="moon"></div>}
-
-      {makeList(cloudCount).map((i) => (
-        <div
-          key={i}
-          className={darkClouds ? 'cloud cloud-dark' : 'cloud'}
-          style={{
-            top: `${4 + i * 9}%`,
-            width: `${160 + (i % 3) * 60}px`,
-            animationDuration: `${45 + i * 10}s`,
-            animationDelay: `-${i * 12}s`, // a negative delay starts the cloud in the middle of its trip
-          }}
-        ></div>
-      ))}
-
       {showRain &&
         makeList(RAIN_COUNT).map((i) => (
           <span

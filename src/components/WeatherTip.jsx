@@ -7,7 +7,8 @@ const WeatherTip = ({ weather, units }) => {
   return (
     <section className="weather-tip card">
       <h3 className="card-title">💡 Tip of the day</h3>
-      <p className="tip-emoji">{tip.emoji}</p>
+      {/* A real photo of the thing to take with you (umbrella, hat, sweater...), with no background */}
+      <img className="tip-photo" src={`/tips/${tip.image}.png`} alt="" />
       <p className="tip-text">{tip.text}</p>
     </section>
   );

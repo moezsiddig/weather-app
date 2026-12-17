@@ -14,14 +14,15 @@ Built for the Deployment module of my Software Development Bootcamp.
 - **My location:** uses the browser's location and searches by coordinates.
 - **Current weather:** temperature, description, feels like, high and low, humidity, pressure, visibility, clouds, and the local time of the city (not the time on my computer).
 - **Wind:** an arrow turns to show where the wind blows, with the direction written as N, NE, E...
-- **Sunrise and sunset:** a half circle with the sun at its real place right now, the part of the day that has passed, and the length of the day. At night the moon takes its place.
-- **Tip of the day:** a short advice from the weather and the temperature (umbrella, warm jacket, drink water...).
+- **Sunrise and sunset:** the real sun turns around the Earth and stands at its real place right now, with the part of the day that has passed and the length of the day. At night the moon takes its place, in its real phase for tonight.
+- **Tip of the day:** a short advice from the weather and the temperature (umbrella, warm hat, drink water...), with a photo.
 - **Next 24 hours:** the temperature every 3 hours with the chance of rain. The coldest hour is blue and the warmest is orange.
 - **5-day forecast:** the API gives one reading every 3 hours (40 readings), so the app groups them by day and keeps the lowest and highest temperature of each day. A coloured bar compares the 5 days.
 - **Celsius / Fahrenheit:** asks the API again in the new units. The old data stays on the page, faded, until the new data arrives, so the page does not jump.
 - **Recent searches:** the last 5 cities are saved in the browser (`localStorage`) and stay after a refresh.
-- **Animated sky:** clear day, clear night with the moon and stars, moving clouds, rain, lightning, falling snow and fog. Made with CSS `@keyframes` and React `map()`, no library. The animations stop when the "reduce motion" setting is on.
-- **First screen:** black, gold and the orange-red of my personal website.
+- **Weather photos:** a real photo behind the app for each weather, day and night (clear, clouds, rain, storm, snow, mist). Rain, lightning, falling snow and fog move on top of the photo, made with CSS `@keyframes` and React `map()`, no library. The animations stop when the "reduce motion" setting is on.
+- **Real icons:** the sun, the moon and the Earth are NASA photos, and the clouds are cut from a photo of a real cloud.
+- **First screen:** a black and white cloud photo, with the black, gold and orange-red of my personal website. The boxes are see-through black, so the photo shows behind them.
 - **Responsive:** tested at 320px and 375px (phone), 768px (tablet), 1024px, 1280px and 1900px (computer), and on short laptop screens.
 
 ## Error handling
@@ -100,21 +101,24 @@ The app has no back end, so it runs on Render as a **Static Site**:
 
 ```
 public/favicon.svg             Sun and cloud icon of the tab
+public/icons/                  Weather icons: real sun, moon (8 phases), Earth and clouds
+public/tips/                   Photos for the tip of the day (umbrella, hat, sweater...)
 src/main.jsx                   Starts React
 src/App.jsx                    Keeps the state and connects all the components
 src/App.css                    Styles of the app and the responsive rules
 src/index.css                  Colours, font and base styles
+src/assets/sky/                Weather photos, one for each weather (day and night)
 src/api/weatherApi.js          The only file that calls the API, and the error messages
-src/utils/formatters.js        Small helper functions (time, units, emoji, wind, sun, tip, sky, forecast)
+src/utils/formatters.js        Small helper functions (time, units, icon, moon phase, wind, sun, tip, sky, forecast)
 src/components/
-  SkyBackground.jsx / .css     The animated sky
+  SkyBackground.jsx / .css     The weather photo, with moving rain, snow, lightning and fog
   SearchBar.jsx                Search form, input check, "My location" button
   UnitToggle.jsx               °C / °F buttons
   RecentSearches.jsx           Last 5 cities
   Welcome.jsx                  First screen, before the first search
   CurrentWeather.jsx           Main weather card
   WeatherDetail.jsx            One small box (Humidity, Wind...)
-  WeatherEmoji.jsx             The weather emoji, used in 3 places
+  WeatherIcon.jsx              The weather icon, used in 2 places
   SunPath.jsx                  The sun on its path from sunrise to sunset
   WeatherTip.jsx               Tip of the day
   HourlyForecast.jsx           Next 24 hours
@@ -138,7 +142,7 @@ REFLECTION.md                  What I learned
 
 ## Tests
 
-The 10 unit tests (`npm test`) check the helper functions: the local time of a city, the unit labels, the type of sky, the weather emoji, the wind direction, the position of the sun, the tip of the day, and the grouping of the forecast by day. GitHub Actions runs ESLint, the tests and the build on every push and pull request.
+The 12 unit tests (`npm test`) check the helper functions: the local time of a city, the unit labels, the type of sky, the weather icon, the moon phase, the wind direction, the position of the sun and of the moon, the tip of the day, and the grouping of the forecast by day. GitHub Actions runs ESLint, the tests and the build on every push and pull request.
 
 ## Additional notes
 
@@ -154,6 +158,30 @@ What I learned, the challenges I faced, and what I would do differently are in [
 
 - Weather data from [OpenWeather](https://openweathermap.org/).
 - [Sora](https://fonts.google.com/specimen/Sora) font from Google Fonts (SIL Open Font License).
+
+### Background photos (free photos from [Pexels](https://www.pexels.com/))
+
+| Weather | Day | Night |
+| --- | --- | --- |
+| Clear | The photographer is not known | [Manfred Langpap](https://www.pexels.com/photo/16386966/) |
+| Clouds | [Erlan Shatmanov](https://www.pexels.com/photo/32076555/) | [Gogul S](https://www.pexels.com/photo/33835167/) (also the welcome screen) |
+| Rain | [Ingo Joseph](https://www.pexels.com/photo/543609/) | [Alfo Medeiros](https://www.pexels.com/photo/11793051/) |
+| Storm | [Vladimir Gladkov](https://www.pexels.com/photo/33175911/) | [Gleive Marcio Rodrigues de Souza](https://www.pexels.com/photo/36201989/) |
+| Snow | [Turgay Koca](https://www.pexels.com/photo/15279220/) | [Cara Denison](https://www.pexels.com/photo/35203632/) |
+| Mist | [Sergej](https://www.pexels.com/photo/36766327/) | [Chris F](https://www.pexels.com/photo/14357269/) |
+
+### Icons
+
+- Sun: photo of the Sun in visible light by NASA's Solar Dynamics Observatory (public domain), with a soft glow added.
+- Moon: the Moon phases by NASA's Scientific Visualization Studio (public domain).
+- Earth: "The Blue Marble" photo taken by the crew of Apollo 17, NASA (public domain).
+- Cloud, rain, storm, snow and mist: made from a photo of a real cloud by [Rafael Minguet Delgado](https://www.pexels.com/photo/37787934/) on Pexels.
+
+### Tip of the day photos (cut out from free photos)
+
+- Umbrella by [garten-gg](https://pixabay.com/photos/umbrella-parasol-protection-3455814/), gloves by [qwry](https://pixabay.com/photos/gloves-heart-blue-winter-knit-1601400/), hat by [photogrammer7](https://pixabay.com/photos/woolen-hat-hat-fur-woolen-baby-1712687/), sweater by [Pexels](https://pixabay.com/photos/fashion-sweater-wool-clothing-1283863/) and sunglasses by [alles](https://pixabay.com/photos/glasses-sunglasses-vacation-fashion-4617347/), on Pixabay.
+- Water bottles by [Marina Leonova](https://www.pexels.com/photo/7509048/) on Pexels.
+- Storm cloud: from the stormy night photo above.
 
 ## Author
 

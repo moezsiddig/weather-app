@@ -35,26 +35,43 @@ export const getUnitLabels = (units) => {
   return { temp: '°C', speed: 'm/s' };
 };
 
-// Choose an emoji from the OpenWeather icon code.
+// Which part of its cycle is the moon in? Returns a number from 0 to 7:
+// 0 = new moon, 2 = first quarter, 4 = full moon, 6 = last quarter.
+// The moon takes 29.53 days to go from one new moon to the next,
+// so we count the days since a new moon we know (6 January 2000, 18:14 UTC).
+export const getMoonPhase = (unixSeconds) => {
+  const knownNewMoon = 947182440; // that date in unix seconds
+  const moonCycle = 29.53;
+  const days = (unixSeconds - knownNewMoon) / 86400; // 86400 seconds in a day
+  const moonAge = days % moonCycle; // days since the last new moon
+  return Math.round((moonAge / moonCycle) * 8) % 8;
+};
+
+// Choose the icon (a picture in public/icons) from the OpenWeather icon code.
 // The first two characters are the weather ("01" = clear, "10" = rain...),
 // the last character is "d" (day) or "n" (night).
-export const getWeatherEmoji = (iconCode) => {
+// On a clear night we show the real moon, in its phase at that time.
+export const getWeatherIcon = (iconCode, unixSeconds) => {
   const code = iconCode.slice(0, 2);
   const isNight = iconCode.endsWith('n');
 
-  const emojis = {
-    '01': isNight ? '🌙' : '☀️', // clear sky
-    '02': isNight ? '☁️' : '🌤️', // few clouds
-    '03': isNight ? '☁️' : '⛅', // scattered clouds
-    '04': '☁️', // broken / overcast clouds
-    '09': '🌧️', // shower rain
-    '10': isNight ? '🌧️' : '🌦️', // rain
-    '11': '⛈️', // thunderstorm
-    '13': '❄️', // snow
-    '50': '🌫️', // mist, fog, haze
+  if (code === '01' && isNight) {
+    return `moon-${getMoonPhase(unixSeconds)}`;
+  }
+
+  const icons = {
+    '01': 'sun', // clear sky
+    '02': isNight ? 'cloud' : 'sun-cloud', // few clouds
+    '03': isNight ? 'cloud' : 'sun-cloud', // scattered clouds
+    '04': 'cloud', // broken / overcast clouds
+    '09': 'rain', // shower rain
+    '10': isNight ? 'rain' : 'sun-rain', // rain
+    '11': 'storm', // thunderstorm
+    '13': 'snow', // snow
+    '50': 'mist', // mist, fog, haze
   };
 
-  return emojis[code] || '🌡️'; // a default emoji if the code is unknown
+  return icons[code] || 'cloud'; // a default icon if the code is unknown
 };
 
 // Turn the wind angle (0 to 360 degrees) into a direction: N, NE, E, SE...
@@ -75,39 +92,57 @@ export const getSunProgress = (now, sunrise, sunset) => {
   return (now - sunrise) / (sunset - sunrise);
 };
 
+// Where is the moon now in the night? 0 = sunset, 1 = the next sunrise.
+// In the day it returns null.
+// The API gives the sunrise and sunset of today only, so we add or remove
+// one day (86400 seconds) to find the other end of the night.
+export const getNightProgress = (now, sunrise, sunset) => {
+  if (now > sunset) {
+    // evening: the night ends at the sunrise of tomorrow
+    return (now - sunset) / (sunrise + 86400 - sunset);
+  }
+  if (now < sunrise) {
+    // early morning: the night started at the sunset of yesterday
+    return (now - (sunset - 86400)) / (sunrise - (sunset - 86400));
+  }
+  return null;
+};
+
 // A small advice for the user, from the weather and the temperature.
 // We always compare in Celsius, so we convert if the user chose Fahrenheit.
 export const getWeatherTip = (main, temp, units) => {
   const tempC = units === 'imperial' ? ((temp - 32) * 5) / 9 : temp;
 
+  // "image" is the name of a real photo in public/tips (cut out, with no background)
   if (main === 'Thunderstorm') {
-    return { emoji: '⛈️', text: 'Thunderstorm outside. It is better to stay indoors.' };
+    return { image: 'storm', text: 'Thunderstorm outside. It is better to stay indoors.' };
   }
   if (main === 'Rain' || main === 'Drizzle') {
-    return { emoji: '☂️', text: 'It is raining. Do not forget your umbrella!' };
+    return { image: 'umbrella', text: 'It is raining. Do not forget your umbrella!' };
   }
   if (main === 'Snow') {
-    return { emoji: '🧤', text: 'Snow today. Wear warm boots and gloves.' };
+    return { image: 'mittens', text: 'Snow today. Wear warm boots and gloves.' };
   }
   if (tempC <= 0) {
-    return { emoji: '🧣', text: 'Freezing cold. Wear a heavy coat, a hat and a scarf.' };
+    return { image: 'hat-mittens', text: 'Freezing cold. Wear a heavy coat, a hat and gloves.' };
   }
   if (tempC < 10) {
-    return { emoji: '🧥', text: 'Cold weather. A warm jacket is a good idea.' };
+    return { image: 'hat', text: 'Cold weather. Wear a warm jacket and a hat.' };
   }
   if (tempC < 20) {
-    return { emoji: '👕', text: 'Cool weather. A light jacket or a sweater is enough.' };
+    return { image: 'sweater', text: 'Cool weather. A light jacket or a sweater is enough.' };
   }
   if (tempC < 30) {
-    return { emoji: '😎', text: 'Nice weather. Enjoy your day!' };
+    return { image: 'sunglasses', text: 'Nice weather. Enjoy your day!' };
   }
-  return { emoji: '🥵', text: 'Very hot. Drink a lot of water and stay in the shade.' };
+  return { image: 'water', text: 'Very hot. Drink a lot of water and stay in the shade.' };
 };
 
 // The next 24 hours: the first 8 items of the forecast (8 x 3 hours = 24 hours)
 export const getHourlyForecast = (list, timezone) => {
   return list.slice(0, 8).map((item) => ({
     time: formatHour(item.dt, timezone),
+    dt: item.dt, // needed for the moon phase
     temp: item.main.temp,
     icon: item.weather[0].icon,
     description: item.weather[0].description,
