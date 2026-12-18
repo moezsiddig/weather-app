@@ -10,7 +10,7 @@ Built for the Deployment module of my Software Development Bootcamp.
 
 ## Highlights
 
-- **Search:** by city name (`Toronto` or `Paris, FR`), with a check before the request: the name cannot be empty, too short, or contain numbers.
+- **Search:** by city name (`Toronto` or `Paris, FR`), with a check before the request: the name cannot be empty, too short, or contain numbers. If two cities have the same name, add the country: `Rome` alone gives a city in the USA, `Rome, IT` gives Rome in Italy.
 - **My location:** uses the browser's location and searches by coordinates.
 - **Current weather:** temperature, description, feels like, high and low, humidity, pressure, visibility, clouds, and the local time of the city (not the time on my computer). The temperature is blue when it is freezing and orange when it is hot.
 - **Wind:** an arrow turns to show where the wind blows, with the direction written as N, NE, E...
@@ -50,11 +50,13 @@ The console stays clean: errors are shown on the page, not printed in the consol
 | Front end | React 19 (components, props, `useState`, `useEffect`), Vite |
 | API calls | Axios, `async` / `await`, `Promise.all` |
 | Data | OpenWeatherMap: [Current weather](https://openweathermap.org/current) and [5 day / 3 hour forecast](https://openweathermap.org/forecast5) |
-| Style | CSS3 (Flexbox, Grid, custom properties, keyframe animations, media queries), Sora font from Google Fonts |
+| Style | CSS3 (Flexbox, Grid, custom properties, keyframe animations, media queries, `text-shadow`), HTML `video`, Sora font from Google Fonts |
 | Code quality | ESLint, Node.js test runner (`node --test`), GitHub Actions |
 | Hosting | Render (Static Site) |
 
 ## Run it locally
+
+You need [Node.js](https://nodejs.org/) 22.12 or newer.
 
 1. Clone the repository and install the packages:
 

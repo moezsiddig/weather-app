@@ -198,12 +198,19 @@ someone's work means giving them credit. I could not find the name for one photo
   endpoints and their data
 - **Browser Developer Tools** — the Network tab to see the API responses, and
   the Console to check for errors
-- **Artificial intelligence tools:** These were used to clarify certain concepts
+- **VS Code** — for writing and organizing the code
+- **Node.js and npm** — to install the packages, run the app on my computer and
+  build it
+- **ESLint and the Node.js test runner** — to find mistakes and to test the helper
+  functions
+- **GitHub and Render** — to save the code, check it on every push, and publish
+  the app
+- **Pexels, Pixabay, Wikimedia Commons and NASA** — for the free photos of the
+  cities, the weather, the tips, the sun, the moon and the Earth, and the sea video
+- **Artificial intelligence tools** — These were used to clarify certain concepts
   and explain parts of the lessons taught by our instructor, Carlos. They also
   helped in identifying and correcting errors in the code, finding royalty-free
   images, and assisting with the preparation and formatting of this document.
-- **Pexels, Pixabay, Wikimedia Commons and NASA** — for the free photos of the
-  cities, the weather, the tips, the sun, the moon and the Earth, and the sea video
 
 ## Conclusion
 
