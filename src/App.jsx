@@ -15,6 +15,7 @@ import WeatherTip from './components/WeatherTip.jsx';
 import HourlyForecast from './components/HourlyForecast.jsx';
 
 import { getWeather, getErrorMessage } from './api/weatherApi.js';
+import { getSkyType } from './utils/formatters.js';
 
 const MAX_RECENT = 5;
 
@@ -120,7 +121,8 @@ function App() {
   };
 
   return (
-    <div className="app">
+    // app-day / app-night: the boxes behind the text are darker in the day, because the photos are brighter
+    <div className={weather ? `app app-${getSkyType(weather).time}` : 'app'}>
       {/* The weather photo behind everything, with moving rain, snow, lightning or fog */}
       <SkyBackground weather={weather} />
 

@@ -1,5 +1,6 @@
 import './SkyBackground.css';
 import { getSkyType } from '../utils/formatters.js';
+import { getCityPhoto } from '../utils/cityPhotos.js';
 
 // How many small elements we draw for each effect
 const RAIN_COUNT = 60;
@@ -25,16 +26,27 @@ const SkyBackground = ({ weather }) => {
   const sky = getSkyType(weather);
   const condition = sky.condition;
 
+  // A famous place of the city, if we have a photo of it.
+  // It replaces only the photo from the CSS file: the dark shade stays the same.
+  const cityPhoto = getCityPhoto(weather, sky.time);
+  const photoStyle = cityPhoto
+    ? {
+        backgroundImage: `linear-gradient(var(--sky-shade), var(--sky-shade)), url(${cityPhoto.url})`,
+        backgroundPosition: `center, ${cityPhoto.position} center`,
+      }
+    : {};
+
   // The photo already has the sun, the moon, the stars and the clouds,
   // so we only draw the things that move: rain, snow, lightning and fog
   const showRain = condition === 'rain' || condition === 'storm';
 
   return (
-    // A new key when the weather type changes makes the sky fade in again
+    // A new key when the weather type or the photo changes makes the sky fade in again
     <div
-      key={`${sky.time}-${condition}`}
+      key={`${sky.time}-${condition}-${cityPhoto ? cityPhoto.url : ''}`}
       // "sky-welcome" only before the first search (no weather yet)
       className={`sky sky-${sky.time} sky-${condition} ${weather ? '' : 'sky-welcome'}`}
+      style={photoStyle}
       aria-hidden="true"
     >
       {showRain &&

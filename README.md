@@ -21,6 +21,8 @@ Built for the Deployment module of my Software Development Bootcamp.
 - **Celsius / Fahrenheit:** asks the API again in the new units. The old data stays on the page, faded, until the new data arrives, so the page does not jump.
 - **Recent searches:** the last 5 cities are saved in the browser (`localStorage`) and stay after a refresh.
 - **Weather photos:** a real photo behind the app for each weather, day and night (clear, clouds, rain, storm, snow, mist). Rain, lightning, falling snow and fog move on top of the photo, made with CSS `@keyframes` and React `map()`, no library. The animations stop when the "reduce motion" setting is on.
+- **City photos:** 20 famous cities (Cairo, Paris, Ottawa, Toronto, New York...) show their own landmark, with one photo for the day and one for the night. The app finds the city from its coordinates, so "My location" works too. All the other cities show the weather photo.
+- **Text always easy to read:** every text has a see-through black box with a soft blur. The boxes are darker in the day, because the day photos are brighter, and lighter at night. They are only as big as the text, so the landmark stays visible.
 - **Real icons:** the sun, the moon and the Earth are NASA photos, and the clouds are cut from a photo of a real cloud.
 - **First screen:** a black and white cloud photo, with the black, gold and orange-red of my personal website. The boxes are see-through black, so the photo shows behind them.
 - **Responsive:** tested at 320px and 375px (phone), 768px (tablet), 1024px, 1280px and 1900px (computer), and on short laptop screens.
@@ -102,6 +104,7 @@ The app has no back end, so it runs on Render as a **Static Site**:
 ```
 public/favicon.svg             Sun and cloud icon of the tab
 public/icons/                  Weather icons: real sun, moon (8 phases), Earth and clouds
+public/cities/                 Photos of 20 famous cities, day and night
 public/tips/                   Photos for the tip of the day (umbrella, hat, sweater...)
 src/main.jsx                   Starts React
 src/App.jsx                    Keeps the state and connects all the components
@@ -110,6 +113,7 @@ src/index.css                  Colours, font and base styles
 src/assets/sky/                Weather photos, one for each weather (day and night)
 src/api/weatherApi.js          The only file that calls the API, and the error messages
 src/utils/formatters.js        Small helper functions (time, units, icon, moon phase, wind, sun, tip, sky, forecast)
+src/utils/cityPhotos.js        The list of the city photos, and how to find the right one
 src/components/
   SkyBackground.jsx / .css     The weather photo, with moving rain, snow, lightning and fog
   SearchBar.jsx                Search form, input check, "My location" button
@@ -142,7 +146,7 @@ REFLECTION.md                  What I learned
 
 ## Tests
 
-The 12 unit tests (`npm test`) check the helper functions: the local time of a city, the unit labels, the type of sky, the weather icon, the moon phase, the wind direction, the position of the sun and of the moon, the tip of the day, and the grouping of the forecast by day. GitHub Actions runs ESLint, the tests and the build on every push and pull request.
+The 14 unit tests (`npm test`) check the helper functions: the local time of a city, the unit labels, the type of sky, the weather icon, the moon phase, the wind direction, the position of the sun and of the moon, the tip of the day, the photo of the city, and the grouping of the forecast by day. GitHub Actions runs ESLint, the tests and the build on every push and pull request.
 
 ## Additional notes
 
@@ -169,6 +173,33 @@ What I learned, the challenges I faced, and what I would do differently are in [
 | Storm | [Vladimir Gladkov](https://www.pexels.com/photo/33175911/) | [Gleive Marcio Rodrigues de Souza](https://www.pexels.com/photo/36201989/) |
 | Snow | [Turgay Koca](https://www.pexels.com/photo/15279220/) | [Cara Denison](https://www.pexels.com/photo/35203632/) |
 | Mist | [Sergej](https://www.pexels.com/photo/36766327/) | [Chris F](https://www.pexels.com/photo/14357269/) |
+
+### City photos
+
+Free photos from [Pexels](https://www.pexels.com/), and three photos from Wikimedia Commons (with the license next to the name). I only made them smaller.
+
+| City | Landmark | Day | Night |
+| --- | --- | --- | --- |
+| Cairo | Pyramids of Giza | [Walter Galvis](https://www.pexels.com/photo/28013729/) | [Andras Stefuca](https://www.pexels.com/photo/38944953/) |
+| Paris | Eiffel Tower | [Dan Umareta](https://www.pexels.com/photo/18436941/) | [Tove Liu](https://www.pexels.com/photo/4132387/) |
+| Ottawa | Parliament Hill | [Erik Mclean](https://www.pexels.com/photo/4062549/) | [joiseyshowaa](https://commons.wikimedia.org/wiki/File:Dawn_at_Ottawa%27s_Parliament_Hill.jpg) ([CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)) |
+| Toronto | CN Tower | [Bob Jenkin](https://www.pexels.com/photo/32302738/) | [Tamjeed A](https://www.pexels.com/photo/31184391/) |
+| Vancouver | Canada Place | [Jeffry Surianto](https://www.pexels.com/photo/11126884/) | [Jeffry Surianto](https://www.pexels.com/photo/18155772/) |
+| Montreal | Downtown | [Jakub Grygier](https://www.pexels.com/photo/40118043/) | [KELLY LEONARD](https://www.pexels.com/photo/5770637/) |
+| Québec | Château Frontenac | [Chris Pearson](https://www.pexels.com/photo/13664933/) | [apertur 2.8](https://www.pexels.com/photo/15338677/) |
+| Calgary | Calgary Tower, Peace Bridge | [Francois Mutombo](https://www.pexels.com/photo/31228635/) | [Zhenming Wang](https://www.pexels.com/photo/30405519/) |
+| New York | Statue of Liberty, Empire State Building | [Pierre Blaché](https://www.pexels.com/photo/3554594/) | [Hamza Kibar](https://www.pexels.com/photo/30510169/) |
+| San Francisco | Golden Gate Bridge | [Chait Goli](https://www.pexels.com/photo/8821401/) | [Eli Zaturanski](https://www.pexels.com/photo/821679/) |
+| London | Big Ben | [Gianluca Pugliese](https://www.pexels.com/photo/16771428/) | [bill emrich](https://www.pexels.com/photo/230793/) |
+| Rome | Colosseum | [Görkem Özdemir](https://www.pexels.com/photo/15562413/) | [Vish Pix](https://www.pexels.com/photo/39850228/) |
+| Barcelona | Sagrada Família | [Ken Cheung](https://www.pexels.com/photo/32868875/) | [Christopher Politano](https://www.pexels.com/photo/32784587/) |
+| Istanbul | Hagia Sophia, Blue Mosque | [Şevval Çadır](https://www.pexels.com/photo/26652934/) | [AXP Photography](https://www.pexels.com/photo/27664396/) |
+| Dubai | Burj Khalifa | [San Photography](https://www.pexels.com/photo/35791376/) | [Nihongraphy](https://www.pexels.com/photo/13256066/) |
+| Makkah | The Kaaba | [Muhammad Khawar Nazir](https://www.pexels.com/photo/18996760/) | [Ramiar Dilshad](https://www.pexels.com/photo/26436662/) |
+| Khartoum | The Nile | [Hans Birger Nilsen](https://commons.wikimedia.org/wiki/File:Corinthia_Burj_AlFatih_Hotel_%2833232862443%29.jpg) ([CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)) | [Elagib Mohammed](https://commons.wikimedia.org/wiki/File:The_River_nile_at_night_in_Khartoum.jpg) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)) |
+| Tokyo | Tokyo Tower | [Iban Lopez Luna](https://www.pexels.com/photo/37767445/) | [Javey Du](https://www.pexels.com/photo/30301026/) |
+| Sydney | Opera House | [Shuxuan Cao](https://www.pexels.com/photo/4810613/) | [Federico Abis](https://www.pexels.com/photo/15571948/) |
+| Rio de Janeiro | Christ the Redeemer, the city at night | [Mozzapics](https://www.pexels.com/photo/40081325/) | [VALTERCI SANTOS](https://www.pexels.com/photo/12791559/) |
 
 ### Icons
 
