@@ -1,4 +1,4 @@
-// One small box inside the current weather card (Humidity, Wind, ...)
+// One detail of the current weather (Humidity, Wind, ...)
 const WeatherDetail = ({ icon, label, value }) => {
   return (
     <div className="weather-detail">

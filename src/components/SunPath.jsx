@@ -53,8 +53,9 @@ const SunPath = ({ weather }) => {
       <h3 className="card-title">Sunrise &amp; Sunset</h3>
 
       <div className={`sun-arc-box ${horizon}`}>
-        {/* The Earth in the middle: the sun and the moon turn around it */}
-        <img className="earth" src="/icons/earth.png" alt="The Earth" />
+        {/* The Earth in the middle: the sun and the moon turn around it.
+            It is a map of the world that moves inside a circle (see .earth in App.css) */}
+        <div className="earth" role="img" aria-label="The Earth"></div>
 
         {/* The arm turns around the bottom center. The sun (or the moon) is at the end of the arm.
             The key starts the rising animation again when the city changes. */}

@@ -108,6 +108,20 @@ export const getNightProgress = (now, sunrise, sunset) => {
   return null;
 };
 
+// The CSS class of the big temperature: blue when it is freezing, orange when it is hot.
+// We compare in Celsius and round first, so the color always matches the number on the page.
+export const getTempClass = (temp, units) => {
+  const tempC = Math.round(units === 'imperial' ? ((temp - 32) * 5) / 9 : temp);
+
+  if (tempC <= 0) {
+    return 'temp-cold';
+  }
+  if (tempC >= 25) {
+    return 'temp-hot';
+  }
+  return ''; // white
+};
+
 // A small advice for the user, from the weather and the temperature.
 // We always compare in Celsius, so we convert if the user chose Fahrenheit.
 export const getWeatherTip = (main, temp, units) => {
@@ -158,7 +172,7 @@ export const formatHour = (unixSeconds, timezone) => {
   });
 };
 
-// Decide how the animated sky should look.
+// Decide which weather photo and which effect (rain, snow...) we show behind the app.
 // time:      "day" or "night" (the icon code ends with "d" in the day and "n" at night,
 //            so it follows the local time of the city, not of our computer)
 // condition: "clear", "clouds", "rain", "storm", "snow" or "mist"

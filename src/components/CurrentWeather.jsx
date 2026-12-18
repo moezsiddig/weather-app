@@ -1,5 +1,5 @@
 import WeatherDetail from './WeatherDetail.jsx';
-import { formatTime, formatLongDate, getUnitLabels, getWindDirection } from '../utils/formatters.js';
+import { formatTime, formatLongDate, getTempClass, getUnitLabels, getWindDirection } from '../utils/formatters.js';
 
 const CurrentWeather = ({ weather, units }) => {
   const labels = getUnitLabels(units);
@@ -34,7 +34,7 @@ const CurrentWeather = ({ weather, units }) => {
         </div>
 
         <div className="temperature-box">
-          <p className="temperature">
+          <p className={`temperature ${getTempClass(weather.main.temp, units)}`}>
             {Math.round(weather.main.temp)}
             <span>{labels.temp}</span>
           </p>

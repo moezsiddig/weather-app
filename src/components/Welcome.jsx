@@ -10,7 +10,9 @@ const features = [
 const Welcome = ({ onSelect }) => {
   return (
     <section className="welcome">
-      <h2>Check the weather anywhere</h2>
+      <h2>
+        Check the weather <span>anywhere</span>
+      </h2>
       <p className="welcome-text">Type a city name, use your location, or try one of these cities:</p>
       <div className="welcome-cities">
         {popularCities.map((city) => (

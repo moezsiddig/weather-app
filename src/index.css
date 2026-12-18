@@ -9,15 +9,14 @@
   --yellow: #ffd700;
   --yellow-dark: #e6c200;
   --black: #0b0b0b;
-  --red: #ff7043; /* the orange-red of "Web" on my personal website (the welcome title, °C / °F, the section titles, the buttons on hover, the current hour) */
-  /* See-through black for all the boxes behind the text.
-     .app-day and .app-night in App.css change it: the day photos need darker boxes */
-  --glass: rgba(0, 0, 0, 0.45);
-  --blur: blur(6px); /* makes the photo soft behind the boxes, so small details don't mix with the letters */
-  --glass-light: rgba(0, 0, 0, 0.3); /* the 3 boxes of the first screen, and an hour on hover */
-  --border: rgba(255, 255, 255, 0.1); /* a very light border, almost invisible */
+  --red: #ff7043; /* the orange-red of "Web" on my personal website ("anywhere" in the welcome title, °C / °F, the section titles, the buttons on hover, the current hour) */
+  /* A dark line and a soft shadow around each letter, and not a box behind it,
+     so the text is easy to read and the photo stays visible */
+  --letter-shadow: 0 0 2px #000000, 0 0 3px #000000, 0 1px 4px #000000, 0 0 12px rgba(0, 0, 0, 0.8);
+  --line: rgba(255, 255, 255, 0.6); /* the thin line around the search bar and the buttons */
   --text: #ffffff;
-  --text-soft: #cfcfcf;
+  --cold: #5ec8ff; /* cold temperatures */
+  --hot: #ffa366; /* hot temperatures */
 }
 
 * {

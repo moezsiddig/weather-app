@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/moezsiddig/weather-app/actions/workflows/ci.yml/badge.svg)](https://github.com/moezsiddig/weather-app/actions/workflows/ci.yml)
 
-A responsive weather app built with **React** and the **OpenWeatherMap API**. Search any city, or use your location, to see the weather right now, the next 24 hours and the next 5 days, in Celsius or Fahrenheit. The sky behind the app changes with the weather and the local time of the city.
+A responsive weather app built with **React** and the **OpenWeatherMap API**. Search any city, or use your location, to see the weather right now, the next 24 hours and the next 5 days, in Celsius or Fahrenheit. The photo behind the app shows a famous place of the city, or its weather, and changes with the local time (day or night).
 
 Built for the Deployment module of my Software Development Bootcamp.
 
@@ -12,9 +12,9 @@ Built for the Deployment module of my Software Development Bootcamp.
 
 - **Search:** by city name (`Toronto` or `Paris, FR`), with a check before the request: the name cannot be empty, too short, or contain numbers.
 - **My location:** uses the browser's location and searches by coordinates.
-- **Current weather:** temperature, description, feels like, high and low, humidity, pressure, visibility, clouds, and the local time of the city (not the time on my computer).
+- **Current weather:** temperature, description, feels like, high and low, humidity, pressure, visibility, clouds, and the local time of the city (not the time on my computer). The temperature is blue when it is freezing and orange when it is hot.
 - **Wind:** an arrow turns to show where the wind blows, with the direction written as N, NE, E...
-- **Sunrise and sunset:** the real sun turns around the Earth and stands at its real place right now, with the part of the day that has passed and the length of the day. At night the moon takes its place, in its real phase for tonight.
+- **Sunrise and sunset:** the sun goes over a turning Earth and stands at its real place right now, with the part of the day that has passed and the length of the day. At night the moon takes its place, in its real phase for tonight.
 - **Tip of the day:** a short advice from the weather and the temperature (umbrella, warm hat, drink water...), with a photo.
 - **Next 24 hours:** the temperature every 3 hours with the chance of rain. The coldest hour is blue and the warmest is orange.
 - **5-day forecast:** the API gives one reading every 3 hours (40 readings), so the app groups them by day and keeps the lowest and highest temperature of each day. A coloured bar compares the 5 days.
@@ -22,9 +22,9 @@ Built for the Deployment module of my Software Development Bootcamp.
 - **Recent searches:** the last 5 cities are saved in the browser (`localStorage`) and stay after a refresh.
 - **Weather photos:** a real photo behind the app for each weather, day and night (clear, clouds, rain, storm, snow, mist). Rain, lightning, falling snow and fog move on top of the photo, made with CSS `@keyframes` and React `map()`, no library. The animations stop when the "reduce motion" setting is on.
 - **City photos:** 20 famous cities (Cairo, Paris, Ottawa, Toronto, New York...) show their own landmark, with one photo for the day and one for the night. The app finds the city from its coordinates, so "My location" works too. All the other cities show the weather photo.
-- **Text always easy to read:** every text has a see-through black box with a soft blur. The boxes are darker in the day, because the day photos are brighter, and lighter at night. They are only as big as the text, so the landmark stays visible.
+- **Text as part of the photo:** there are no boxes behind the text, so the landmark stays visible. A dark shadow around each letter (CSS `text-shadow`) keeps the text easy to read on every photo.
 - **Real icons:** the sun, the moon and the Earth are NASA photos, and the clouds are cut from a photo of a real cloud.
-- **First screen:** a black and white cloud photo, with the black, gold and orange-red of my personal website. The boxes are see-through black, so the photo shows behind them.
+- **First screen:** a short video of the sea that plays again and again (HTML `video`). With the "reduce motion" setting, a photo of the same sea takes its place.
 - **Responsive:** tested at 320px and 375px (phone), 768px (tablet), 1024px, 1280px and 1900px (computer), and on short laptop screens.
 
 ## Error handling
@@ -103,8 +103,9 @@ The app has no back end, so it runs on Render as a **Static Site**:
 
 ```
 public/favicon.svg             Sun and cloud icon of the tab
-public/icons/                  Weather icons: real sun, moon (8 phases), Earth and clouds
+public/icons/                  Real sun, moon (8 phases), clouds, and the Earth with its map
 public/cities/                 Photos of 20 famous cities, day and night
+public/video/                  The sea video of the first screen, and its photo
 public/tips/                   Photos for the tip of the day (umbrella, hat, sweater...)
 src/main.jsx                   Starts React
 src/App.jsx                    Keeps the state and connects all the components
@@ -112,25 +113,26 @@ src/App.css                    Styles of the app and the responsive rules
 src/index.css                  Colours, font and base styles
 src/assets/sky/                Weather photos, one for each weather (day and night)
 src/api/weatherApi.js          The only file that calls the API, and the error messages
-src/utils/formatters.js        Small helper functions (time, units, icon, moon phase, wind, sun, tip, sky, forecast)
+src/utils/formatters.js        Small helper functions (time, units, icon, moon phase, wind, sun, temperature color, tip, sky, forecast)
 src/utils/cityPhotos.js        The list of the city photos, and how to find the right one
 src/components/
-  SkyBackground.jsx / .css     The weather photo, with moving rain, snow, lightning and fog
+  SkyBackground.jsx / .css     The photo or the sea video, with moving rain, snow, lightning and fog
   SearchBar.jsx                Search form, input check, "My location" button
   UnitToggle.jsx               °C / °F buttons
   RecentSearches.jsx           Last 5 cities
   Welcome.jsx                  First screen, before the first search
   CurrentWeather.jsx           Main weather card
-  WeatherDetail.jsx            One small box (Humidity, Wind...)
+  WeatherDetail.jsx            One detail (Humidity, Wind...)
   WeatherIcon.jsx              The weather icon, used in 2 places
-  SunPath.jsx                  The sun on its path from sunrise to sunset
+  SunPath.jsx                  The sun (or the moon) on its path over the turning Earth
   WeatherTip.jsx               Tip of the day
   HourlyForecast.jsx           Next 24 hours
   Forecast.jsx                 5-day forecast list
   ForecastCard.jsx             One day, with its temperature bar
   Loader.jsx                   Loading spinner
   ErrorMessage.jsx             Error box
-test/formatters.test.js        Unit tests
+test/formatters.test.js        Unit tests of the helper functions
+test/cityPhotos.test.js        Unit tests of the city photos
 .github/workflows/ci.yml       Lint, tests and build on every push
 .env.example                   The variable the app needs (without the real key)
 REFLECTION.md                  What I learned
@@ -139,14 +141,14 @@ REFLECTION.md                  What I learned
 ## Code organization
 
 - **`App.jsx`** is the only component that keeps the main state (`weather`, `forecast`, `hourly`, `units`, `loading`, `error`, `lastLocation`, `recentCities`). It sends the data down with **props**, and the components send the user's actions back up with **callback functions** (`onSearch`, `onChange`, `onSelect`...).
-- **The other components** only show data, so they stay small. `SearchBar` is the only one with its own state: the text in the input and its error message.
+- **The other components** only show data, so they stay small. Only two have their own state: `SearchBar` (the text in the input and its error message) and `SunPath` (the time now).
 - **`api/weatherApi.js`** is the only file that talks to the API. The current weather and the forecast are asked for at the same time with `Promise.all`.
-- **`utils/formatters.js`** has small functions without React, so they are easy to test.
-- **`useEffect`** saves the recent cities in `localStorage` every time the list changes.
+- **`utils/formatters.js`** and **`utils/cityPhotos.js`** have small functions without React, so they are easy to test.
+- **`useEffect`** saves the recent cities in `localStorage` every time the list changes. In `SunPath` it starts a timer that moves the sun every minute, and stops it when the card is removed.
 
 ## Tests
 
-The 14 unit tests (`npm test`) check the helper functions: the local time of a city, the unit labels, the type of sky, the weather icon, the moon phase, the wind direction, the position of the sun and of the moon, the tip of the day, the photo of the city, and the grouping of the forecast by day. GitHub Actions runs ESLint, the tests and the build on every push and pull request.
+The 15 unit tests (`npm test`) check the helper functions: the local time of a city, the unit labels, the type of sky, the weather icon, the moon phase, the wind direction, the position of the sun and of the moon, the tip of the day, the color of the temperature, the photo of the city, and the grouping of the forecast by day. GitHub Actions runs ESLint, the tests and the build on every push and pull request.
 
 ## Additional notes
 
@@ -168,7 +170,7 @@ What I learned, the challenges I faced, and what I would do differently are in [
 | Weather | Day | Night |
 | --- | --- | --- |
 | Clear | The photographer is not known | [Manfred Langpap](https://www.pexels.com/photo/16386966/) |
-| Clouds | [Erlan Shatmanov](https://www.pexels.com/photo/32076555/) | [Gogul S](https://www.pexels.com/photo/33835167/) (also the welcome screen) |
+| Clouds | [Erlan Shatmanov](https://www.pexels.com/photo/32076555/) | [Gogul S](https://www.pexels.com/photo/33835167/) |
 | Rain | [Ingo Joseph](https://www.pexels.com/photo/543609/) | [Alfo Medeiros](https://www.pexels.com/photo/11793051/) |
 | Storm | [Vladimir Gladkov](https://www.pexels.com/photo/33175911/) | [Gleive Marcio Rodrigues de Souza](https://www.pexels.com/photo/36201989/) |
 | Snow | [Turgay Koca](https://www.pexels.com/photo/15279220/) | [Cara Denison](https://www.pexels.com/photo/35203632/) |
@@ -201,11 +203,16 @@ Free photos from [Pexels](https://www.pexels.com/), and three photos from Wikime
 | Sydney | Opera House | [Shuxuan Cao](https://www.pexels.com/photo/4810613/) | [Federico Abis](https://www.pexels.com/photo/15571948/) |
 | Rio de Janeiro | Christ the Redeemer, the city at night | [Mozzapics](https://www.pexels.com/photo/40081325/) | [VALTERCI SANTOS](https://www.pexels.com/photo/12791559/) |
 
+### Video of the first screen
+
+- Sea video by [Ludvig Hedenborg](https://www.pexels.com/video/40268245/) on Pexels. I made it shorter and smaller.
+
 ### Icons
 
 - Sun: photo of the Sun in visible light by NASA's Solar Dynamics Observatory (public domain), with a soft glow added.
 - Moon: the Moon phases by NASA's Scientific Visualization Studio (public domain).
-- Earth: "The Blue Marble" photo taken by the crew of Apollo 17, NASA (public domain).
+- Earth in the title: "The Blue Marble" photo taken by the crew of Apollo 17, NASA (public domain).
+- Turning Earth: [map of the world with clouds](https://commons.wikimedia.org/wiki/File:Land_ocean_ice_cloud_hires.jpg) by NASA (public domain). A CSS animation moves it inside a circle.
 - Cloud, rain, storm, snow and mist: made from a photo of a real cloud by [Rafael Minguet Delgado](https://www.pexels.com/photo/37787934/) on Pexels.
 
 ### Tip of the day photos (cut out from free photos)

@@ -49,6 +49,13 @@ const SkyBackground = ({ weather }) => {
       style={photoStyle}
       aria-hidden="true"
     >
+      {/* The first screen: a short video of the sea that plays again and again.
+          "muted" is needed, because browsers do not start a video with sound.
+          "poster" is the photo we see while the video is loading. */}
+      {!weather && (
+        <video className="sea-video" src="/video/sea.mp4" poster="/video/sea.jpg" autoPlay muted loop playsInline></video>
+      )}
+
       {showRain &&
         makeList(RAIN_COUNT).map((i) => (
           <span

@@ -15,7 +15,6 @@ import WeatherTip from './components/WeatherTip.jsx';
 import HourlyForecast from './components/HourlyForecast.jsx';
 
 import { getWeather, getErrorMessage } from './api/weatherApi.js';
-import { getSkyType } from './utils/formatters.js';
 
 const MAX_RECENT = 5;
 
@@ -121,17 +120,16 @@ function App() {
   };
 
   return (
-    // app-day / app-night: the boxes behind the text are darker in the day, because the photos are brighter
-    <div className={weather ? `app app-${getSkyType(weather).time}` : 'app'}>
-      {/* The weather photo behind everything, with moving rain, snow, lightning or fog */}
+    <div className="app">
+      {/* The photo of the city or the weather behind everything (a video of the sea on the first screen) */}
       <SkyBackground weather={weather} />
 
       {/* "container-welcome" (more space) only before the first search */}
       <div className={weather ? 'container' : 'container container-welcome'}>
         <header className="app-header">
           <h1>
-            {/* The real Earth from NASA, the same picture as in the Sunrise & Sunset card */}
-            <img className="logo-icon" src="/icons/earth.png" alt="" /> Weather Forecast
+            {/* A real photo of the Earth from NASA */}
+            <img className="logo-icon" src="/icons/earth.png" alt="" /> Weather <span>Forecast</span>
           </h1>
           <UnitToggle units={units} onChange={handleUnitChange} disabled={loading} />
         </header>

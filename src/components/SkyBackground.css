@@ -11,11 +11,11 @@
 
 /* ----- A photo for each weather, day and night -----
    The class names come from getSkyType(): sky-day / sky-night and sky-clear, sky-rain...
-   The first layer is a dark shade, so the boxes and text stay easy to read.
+   The first layer is a dark shade, so the text stays easy to read.
    The color at the end shows while the photo is loading. */
 
 .sky {
-  --sky-shade: rgba(0, 0, 0, 0.3);
+  --sky-shade: rgba(0, 0, 0, 0.2);
 }
 
 .sky-day.sky-clear {
@@ -43,32 +43,25 @@
 }
 
 /* ----- The first screen (before the first search) -----
-   A black and white photo of a big cloud, the same photo as a cloudy night.
-   It comes after .sky-day.sky-clear, so it wins.
-   The photo is on ::before, so it can grow slowly without moving the rest of the sky. */
+   A video of the sea. It comes after .sky-day.sky-clear, so it wins.
+   The photo of the same sea is behind the video (for "reduce motion", see the end of the file). */
 
 .sky.sky-welcome {
-  background: #0b0b0b; /* shows while the photo is loading */
+  background: #0b0b0b url('/video/sea.jpg') center / cover;
 }
 
-.sky-welcome::before {
+.sea-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fills the screen, like "cover" for a photo */
+}
+
+/* a light dark layer on top of the video, so the text is easy to read */
+.sky-welcome::after {
   content: '';
   position: absolute;
   inset: 0;
-  /* a dark layer on top of the photo, so the text and buttons are easy to read */
-  background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3) 45%, rgba(0, 0, 0, 0.7)),
-    url('../assets/sky/night-clouds.jpg') center / cover;
-  animation: slowZoom 30s ease-in-out infinite alternate;
-}
-
-@keyframes slowZoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.08);
-  }
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .sky-night.sky-clear {
@@ -201,14 +194,14 @@
 }
 
 /* If the user asked the system for less motion, we stop the animations
-   and hide the falling rain and snow */
+   and hide the video, the falling rain and the snow */
 @media (prefers-reduced-motion: reduce) {
   .sky *,
-  .sky,
-  .sky-welcome::before {
+  .sky {
     animation: none;
   }
 
+  .sea-video,
   .drop,
   .flake {
     display: none;

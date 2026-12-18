@@ -12,6 +12,7 @@ import {
   getSunProgress,
   getNightProgress,
   getWeatherTip,
+  getTempClass,
   groupForecastByDay,
 } from '../src/utils/formatters.js';
 
@@ -131,6 +132,16 @@ test('getWeatherTip gives advice from the weather and the temperature', () => {
   assert.strictEqual(getWeatherTip('Clear', 25, 'metric').image, 'sunglasses');
   // 95°F is 35°C, so it is very hot
   assert.strictEqual(getWeatherTip('Clear', 95, 'imperial').image, 'water');
+});
+
+test('getTempClass is blue when it is freezing and orange when it is hot', () => {
+  assert.strictEqual(getTempClass(-2, 'metric'), 'temp-cold');
+  assert.strictEqual(getTempClass(0.4, 'metric'), 'temp-cold'); // the page shows 0°
+  assert.strictEqual(getTempClass(10, 'metric'), '');
+  assert.strictEqual(getTempClass(25, 'metric'), 'temp-hot');
+  // The same weather has the same color in Fahrenheit: 28°F is -2°C, 50°F is 10°C
+  assert.strictEqual(getTempClass(28, 'imperial'), 'temp-cold');
+  assert.strictEqual(getTempClass(50, 'imperial'), '');
 });
 
 test('groupForecastByDay always uses the day icon for a day card', () => {

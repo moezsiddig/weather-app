@@ -102,8 +102,7 @@ photo for each weather, day and night (12 photos). The class names from
 `getSkyType()` choose the photo in CSS, and a dark layer on top keeps the text
 easy to read. I kept only the rain, snow, lightning and fog animations on top of
 the photo, and I removed the code of the drawn sun, moon, stars and clouds,
-because the photos already have them. I also made the boxes see-through black
-instead of navy, so the photo can be seen behind them.
+because the photos already have them.
 
 **Challenge 7: The page jumped when I changed °C / °F**
 
@@ -122,16 +121,17 @@ good. When I changed it to 100%, which is what most people use, the sun covered
 the °C / °F buttons, and the copyright box was hidden behind the Windows
 taskbar. Windows makes everything bigger on my laptop, so at 100% the browser
 is only about 1200px wide. I fixed it with media queries: a smaller sun in the
-corner on laptop screens, a more compact first screen on short screens
+corner on laptop screens (the sun was still drawn with CSS at that time), a more compact first screen on short screens
 (`max-height`), and more space at the bottom of the page. I learned to always
 test at 100% zoom, and also on phone and tablet sizes.
 
 **Challenge 9: Choosing the design**
 
-I tried many colours for the boxes and the background before I was happy. In
+I tried many colours for the text and the background before I was happy. In
 the end I used the colours of my personal website: black, gold and the
 orange-red, with the Sora font. Changing a colour was easy because all the
-colours are CSS variables in one place (`:root`).
+colours are CSS variables in one place (`:root`). The big temperature also has
+a meaning now: blue when it is freezing and orange when it is hot.
 
 **Challenge 10: Real icons and the sun around the Earth**
 
@@ -140,7 +140,7 @@ NASA photos (public domain), and the cloud icons come from a photo of a real
 cloud. Each picture needed a transparent background, so it does not look like
 a picture on top of a picture.
 
-In the Sunrise & Sunset card, the sun turns around the Earth with
+In the Sunrise & Sunset card, the sun moves over the Earth with
 `transform: rotate()`. The angle comes from the part of the day that has passed.
 At night the moon takes its place, and I calculate the phase of the moon from
 the number of days since a known new moon (one moon cycle is about 29.5 days).
@@ -148,11 +148,32 @@ A `setInterval` inside `useEffect` moves the sun every minute, and I clear it
 when the component is removed. I added unit tests for the moon phase and for
 the night progress.
 
-**Challenge 11: Giving credit**
+The Earth turns around itself with CSS only: a flat map of the world moves behind
+a round window with `@keyframes`. The map is two times wider than the window, so
+we always see half of the world.
 
-All the photos are free photos from Pexels, Pixabay and NASA. I wrote the name
-of each photographer in the README, because using someone's work means giving
-them credit.
+**Challenge 11: A photo for each famous city**
+
+I wanted Cairo to show the pyramids and Paris the Eiffel Tower, so I added photos
+of 20 cities, for the day and for the night. My first idea was to compare the name
+of the city, but "My location" in Ottawa returns the name of a neighbourhood
+(ByWard Market), and there is also a Paris in Texas. So I compare the coordinates
+with `find()`: if the place is less than about 20 km from the center of a city in
+my list, the app shows its photo. All the other cities show the weather photo.
+
+**Challenge 12: Text that is easy to read on every photo**
+
+At first each text had a black box behind it. The text was easy to read, but the
+boxes covered most of the photo. I removed them and used `text-shadow`: a dark
+line and a soft shadow around each letter. Now the text looks like a part of the
+photo, and the landmark stays visible.
+
+**Challenge 13: Giving credit**
+
+The photos and the video are free, from Pexels, Pixabay, Wikimedia Commons and
+NASA. I wrote the names of the photographers in the README, because using
+someone's work means giving them credit. I could not find the name for one photo
+(the clear day), and I wrote that too.
 
 ## What I Would Do Differently
 
@@ -177,8 +198,12 @@ them credit.
   endpoints and their data
 - **Browser Developer Tools** — the Network tab to see the API responses, and
   the Console to check for errors
-- **Pexels, Pixabay and NASA** — for the free photos of the weather, the tips,
-  the sun, the moon and the Earth
+- **Artificial intelligence tools:** These were used to clarify certain concepts
+  and explain parts of the lessons taught by our instructor, Carlos. They also
+  helped in identifying and correcting errors in the code, finding royalty-free
+  images, and assisting with the preparation and formatting of this document.
+- **Pexels, Pixabay, Wikimedia Commons and NASA** — for the free photos of the
+  cities, the weather, the tips, the sun, the moon and the Earth, and the sea video
 
 ## Conclusion
 
