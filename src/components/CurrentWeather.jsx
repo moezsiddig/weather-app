@@ -5,11 +5,10 @@ const CurrentWeather = ({ weather, units }) => {
   const labels = getUnitLabels(units);
   const timezone = weather.timezone;
 
-  // Visibility comes in meters, we show it in kilometers
   const visibilityKm = (weather.visibility / 1000).toFixed(1);
 
-  // The wind angle tells where the wind comes FROM.
-  // The arrow shows where it goes TO, so we turn it 180° more.
+  // The API gives where the wind comes from,
+  // so add 180 to show where it goes
   const windDegrees = weather.wind.deg || 0;
   const windArrow = (
     <span className="wind-arrow" style={{ transform: `rotate(${windDegrees + 180}deg)` }}>

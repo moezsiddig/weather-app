@@ -4,7 +4,6 @@ const SearchBar = ({ onSearch, onUseLocation, loading }) => {
   const [city, setCity] = useState('');
   const [inputError, setInputError] = useState('');
 
-  // Check the text before we call the API
   const validateCity = (value) => {
     if (value === '') {
       return 'Please enter a city name.';
@@ -19,7 +18,7 @@ const SearchBar = ({ onSearch, onUseLocation, loading }) => {
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault(); // stop the page from reloading
+    e.preventDefault();
 
     const trimmedCity = city.trim();
     const error = validateCity(trimmedCity);
@@ -47,7 +46,7 @@ const SearchBar = ({ onSearch, onUseLocation, loading }) => {
           aria-label="City name"
           onChange={(e) => {
             setCity(e.target.value);
-            setInputError(''); // hide the old error while the user types
+            setInputError('');
           }}
           disabled={loading}
         />

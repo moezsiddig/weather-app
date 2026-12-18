@@ -1,4 +1,3 @@
-// One detail of the current weather (Humidity, Wind, ...)
 const WeatherDetail = ({ icon, label, value }) => {
   return (
     <div className="weather-detail">

@@ -1,4 +1,3 @@
-// Unit tests for the city photos. Run them with: npm test
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { getCityPhoto } from '../src/utils/cityPhotos.js';
@@ -8,7 +7,7 @@ test('getCityPhoto finds the city from its coordinates, day and night', () => {
   assert.strictEqual(getCityPhoto(cairo, 'day').url, '/cities/cairo-day.jpg');
   assert.strictEqual(getCityPhoto(cairo, 'night').url, '/cities/cairo-night.jpg');
 
-  // "My location" in Ottawa returns the name "ByWard Market"
+  // "My location" in Ottawa returns this name
   const byWardMarket = { name: 'ByWard Market', coord: { lat: 45.43, lon: -75.69 } };
   assert.strictEqual(getCityPhoto(byWardMarket, 'day').url, '/cities/ottawa-day.jpg');
 });

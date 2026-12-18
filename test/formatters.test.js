@@ -1,5 +1,3 @@
-// Unit tests for the helper functions, using Node's built-in test runner.
-// Run them with: npm test
 import { test } from 'node:test';
 import assert from 'node:assert';
 import {
@@ -16,7 +14,6 @@ import {
   groupForecastByDay,
 } from '../src/utils/formatters.js';
 
-// Make one fake forecast item (the same shape as the real API)
 const makeItem = (dateText, tempMin, tempMax, icon) => {
   return {
     dt: Date.parse(dateText + 'Z') / 1000,

@@ -1,7 +1,6 @@
 import WeatherIcon from './WeatherIcon.jsx';
 import { getUnitLabels } from '../utils/formatters.js';
 
-// The next 24 hours, one card every 3 hours. On small screens the list scrolls sideways.
 const HourlyForecast = ({ hours, units }) => {
   const labels = getUnitLabels(units);
 
@@ -9,15 +8,13 @@ const HourlyForecast = ({ hours, units }) => {
     return null;
   }
 
-  // Find the coldest and the warmest temperature of the next 24 hours
   const temps = hours.map((hour) => Math.round(hour.temp));
   const coldest = Math.min(...temps);
   const warmest = Math.max(...temps);
 
-  // Gives the extra class for one hour ('' when it is not the coldest or the warmest)
   const getTempClass = (temp) => {
     if (coldest === warmest) {
-      return ''; // all the hours have the same temperature
+      return '';
     }
     if (temp === coldest) {
       return 'coldest';
@@ -40,7 +37,6 @@ const HourlyForecast = ({ hours, units }) => {
               {temps[index]}
               {labels.temp}
             </p>
-            {/* Only show the chance of rain when there is one */}
             <p className="hour-rain">{hour.rainChance > 0 ? `💧 ${hour.rainChance}%` : ''}</p>
           </div>
         ))}

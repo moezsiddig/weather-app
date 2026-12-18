@@ -1,9 +1,5 @@
-// The cities that have their own photos in public/cities/.
-//
-// file:       the start of the file name, for example cairo-day.jpg and cairo-night.jpg
-// lat, lon:   the center of the city
-// day, night: where the landmark is in the photo (0% = left, 50% = middle, 100% = right),
-//             so a narrow phone screen still shows it
+// Cities with their own photos in public/cities
+// day and night: position of the landmark in the photo
 const cities = [
   { file: 'cairo', lat: 30.04, lon: 31.24, day: '68%', night: '50%' }, // Pyramids of Giza
   { file: 'paris', lat: 48.85, lon: 2.35, day: '50%', night: '50%' }, // Eiffel Tower
@@ -27,17 +23,14 @@ const cities = [
   { file: 'rio', lat: -22.9, lon: -43.21, day: '50%', night: '50%' }, // Christ the Redeemer
 ];
 
-// How far from the center we still use the photo (0.2 degrees is about 20 km)
+// 0.2 degrees is about 20 km
 const MAX_DISTANCE = 0.2;
 
-// Find the photo of the city, for the day or the night.
-// We compare the coordinates and not the name, because:
-// - "My location" can return the name of a neighbourhood (ByWard Market, not Ottawa)
-// - two cities can have the same name (Paris in France and Paris in Texas)
-// Returns null if we have no photo of this city (the app shows the weather photo).
+// Find the city by its coordinates, because "My location"
+// can return the name of a neighbourhood
 export const getCityPhoto = (weather, time) => {
   if (!weather) {
-    return null; // before the first search
+    return null;
   }
 
   const city = cities.find(

@@ -1,4 +1,3 @@
-// Shown before the first search
 const popularCities = ['Toronto', 'Vancouver', 'London', 'Dubai', 'Tokyo'];
 
 const features = [
@@ -22,7 +21,6 @@ const Welcome = ({ onSelect }) => {
         ))}
       </div>
 
-      {/* What the user will see after the search */}
       <div className="welcome-features">
         {features.map((feature) => (
           <div key={feature.text}>

@@ -1,61 +1,52 @@
-/* ========== Layout ========== */
-/* The photo behind the app is in components/SkyBackground.css */
+/* Layout */
 
 .app {
   min-height: 100vh;
-  /* 72px at the bottom: room under the last box, so the Windows taskbar
-     (or a phone's bottom bar) never covers it */
   padding: 24px 16px 72px;
 }
 
-/* The text and the icons are part of the photo: no boxes, only a shadow around the letters */
+/* Shadow around the letters, so the text is easy to read on the photos */
 .app {
   text-shadow: var(--letter-shadow);
-  font-weight: 600; /* wider letters are easier to read on a photo */
+  font-weight: 600;
 }
 
-/* Buttons and inputs do not take the shadow of the page by default */
 .app button,
 .app input {
   text-shadow: inherit;
 }
 
-/* Dark text on a yellow button does not need a dark shadow */
 .app .btn-primary {
   text-shadow: none;
 }
 
 .container {
   position: relative;
-  z-index: 1; /* above the sky */
+  z-index: 1;
   max-width: 960px;
   margin: 0 auto;
-  /* A column: the boxes are one under the other */
   display: flex;
   flex-direction: column;
-  gap: 16px; /* the same space between all the boxes */
+  gap: 16px;
 }
 
-/* The first screen (before the first search) has more space between the boxes */
 .container.container-welcome {
   gap: 36px;
 }
 
-/* The copyright box is not part of the app, so it is further away from the 3 boxes */
 .container-welcome .app-footer {
   margin-top: 40px;
 }
 
-/* ========== Card (used by many components) ========== */
+/* Card */
 
 .card {
-  /* no box: the text sits on the photo */
   background: transparent;
   border-radius: 20px;
   animation: fadeInUp 0.5s ease both;
 }
 
-/* ========== Header ========== */
+/* Header */
 
 .app-header {
   display: flex;
@@ -69,20 +60,20 @@
   color: var(--yellow);
 }
 
-/* Two colors, like "Full-Stack Web Developer" on my personal website */
+/* Second word in white */
 .app-header h1 span {
   color: var(--text);
 }
 
-/* The Earth before the title. "em" = the size of the title text, so it grows and shrinks with it */
+/* Logo */
 .logo-icon {
   width: 1.2em;
   height: 1.2em;
   vertical-align: -0.25em;
-  filter: drop-shadow(0 0 8px rgba(120, 170, 255, 0.6)); /* the blue light of the air */
+  filter: drop-shadow(0 0 8px rgba(120, 170, 255, 0.6));
 }
 
-/* ========== °C / °F toggle ========== */
+/* °C / °F toggle */
 
 .unit-toggle {
   display: flex;
@@ -103,11 +94,11 @@
 }
 
 .unit-toggle button.active {
-  background: rgba(255, 255, 255, 0.12); /* a lighter see-through circle */
+  background: rgba(255, 255, 255, 0.12);
   color: var(--yellow);
 }
 
-/* ========== Search bar ========== */
+/* Search bar */
 
 .search-row {
   display: flex;
@@ -115,13 +106,12 @@
   gap: 8px;
   padding: 6px 6px 6px 18px;
   border: 1px solid var(--line);
-  border-radius: 999px; /* a pill */
+  border-radius: 999px;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-/* :focus-within = when the input inside the bar is selected */
 .search-row:focus-within {
-  box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.45); /* a soft yellow glow */
+  box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.45);
 }
 
 .search-icon {
@@ -134,25 +124,23 @@
   padding: 10px 4px;
   font-size: 1.05rem;
   border: none;
-  background: transparent; /* the bar gives the color */
+  background: transparent;
   color: var(--text);
 }
 
 .search-row input::placeholder {
   color: var(--text);
-  opacity: 1; /* some browsers make it lighter */
+  opacity: 1;
 }
 
 .search-row input:focus {
-  outline: none; /* the glow of the bar shows the focus */
+  outline: none;
 }
 
 .search-row .btn {
   border-radius: 999px;
 }
 
-/* "My location" has no background, only a white line around it,
-   so it looks different from the yellow "Search" button next to it */
 .search-row .btn-secondary {
   background: transparent;
   color: var(--text);
@@ -186,7 +174,7 @@
 }
 
 .btn-secondary {
-  background: transparent; /* the photo shows behind it */
+  background: transparent;
   color: var(--yellow);
   border: 1px solid var(--yellow);
 }
@@ -200,7 +188,7 @@
   font-weight: 600;
 }
 
-/* ========== Recent searches and city buttons ========== */
+/* Recent searches and city buttons */
 
 .recent-searches,
 .welcome-cities {
@@ -219,7 +207,7 @@
 
 .chip {
   border: 1px solid var(--line);
-  background: transparent; /* without it, the browser makes the buttons grey */
+  background: transparent;
   color: var(--text);
   padding: 6px 14px;
   border-radius: 999px;
@@ -232,18 +220,17 @@
   color: var(--text);
 }
 
-/* The names of the cities */
 .recent-searches .chip,
 .city-chip {
   font-weight: 700;
 }
 
-/* "Clear" has a dashed line, so it looks different from the cities */
+/* Clear button */
 .chip-clear {
   border-style: dashed;
 }
 
-/* ========== Error message ========== */
+/* Error message */
 
 .error-message {
   display: flex;
@@ -263,7 +250,7 @@
   font-size: 1.1rem;
 }
 
-/* ========== Loader ========== */
+/* Loader */
 
 .loader {
   display: flex;
@@ -285,7 +272,7 @@
   animation: spin 0.8s linear infinite;
 }
 
-/* ========== Welcome card ========== */
+/* Welcome card */
 
 .welcome {
   display: flex;
@@ -302,7 +289,7 @@
 }
 
 .welcome h2 span {
-  color: var(--red); /* the red of "Web" on my personal website */
+  color: var(--red);
 }
 
 .welcome-text {
@@ -314,7 +301,6 @@
   margin: 24px 0 0;
 }
 
-/* The line above the 3 things the app can do */
 .welcome-features::before {
   content: '';
   position: absolute;
@@ -325,21 +311,21 @@
   background: var(--line);
 }
 
-/* The 3 things the app can do */
+/* Features */
 .welcome-features {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 24px; /* more space between the 3 boxes */
+  gap: 24px;
   margin-top: 32px;
-  padding-top: 40px; /* space between the line and the 3 boxes */
+  padding-top: 40px;
   position: relative;
   width: 100%;
   max-width: 560px;
 }
 
 .welcome-features div {
-  flex: 1 1 90px; /* 3 boxes in one row, also on phones */
+  flex: 1 1 90px;
   padding: 12px;
   border-radius: 12px;
   font-size: 0.85rem;
@@ -350,13 +336,13 @@
   display: block;
   font-size: 1.6rem;
   margin-bottom: 4px;
-  text-shadow: none; /* no dark copy behind the emoji */
+  text-shadow: none;
 }
 
-/* ========== Current weather ========== */
+/* Current weather */
 
 .current-weather {
-  margin-bottom: 16px; /* same space as between the other boxes */
+  margin-bottom: 16px;
 }
 
 .current-main {
@@ -387,7 +373,7 @@
   align-items: center;
 }
 
-/* ----- Weather icon (next 24 hours, 5 days) ----- */
+/* Weather icons */
 
 .weather-icon {
   display: inline-block;
@@ -406,7 +392,7 @@
   margin: 2px 0;
 }
 
-/* A soft motion for each type of icon (see WeatherIcon.jsx) */
+/* Icon animations (see WeatherIcon.jsx) */
 .motion-spin {
   animation: spin 40s linear infinite;
 }
@@ -423,7 +409,7 @@
   animation: iconFlash 5s infinite;
 }
 
-/* The wind arrow turns to show the wind direction */
+/* Wind arrow */
 .wind-arrow {
   display: inline-block;
   color: var(--yellow);
@@ -437,7 +423,7 @@
   line-height: 1;
 }
 
-/* The color follows the weather (see getTempClass), the same blue and orange as "Next 24 Hours" */
+/* Cold and hot temperatures */
 .temperature.temp-cold {
   color: var(--cold);
 }
@@ -449,7 +435,7 @@
 .temperature span {
   font-size: 2rem;
   vertical-align: top;
-  color: var(--red); /* °C or °F in red, like "anywhere" in the welcome title */
+  color: var(--red);
 }
 
 .min-max {
@@ -467,7 +453,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid transparent; /* yellow on hover */
+  border: 1px solid transparent;
   border-radius: 14px;
   padding: 12px 0;
   transition: transform 0.2s, border-color 0.2s;
@@ -490,11 +476,10 @@
   font-weight: 600;
 }
 
-/* ========== Sunrise & sunset + tip of the day ========== */
+/* Sunrise & sunset + tip of the day */
 
 .extra-row {
   display: grid;
-  /* one part on the left and one on the right: the photo shows between them */
   grid-template-columns: auto 340px;
   justify-content: space-between;
   gap: 16px;
@@ -513,45 +498,40 @@
   animation-delay: 0.15s;
 }
 
-/* The sun moves inside this box, on a half circle over the Earth. The box is on the left, under the title.
-   The box is 20px bigger than the circle on each side, so the sun is never cut at the edges.
-   The center of the circle is 50px above the bottom, so the whole Earth fits under it. */
+/* Path of the sun and the moon */
 .sun-arc-box {
   position: relative;
   width: 260px;
   height: 180px;
-  margin-top: 16px; /* space between the title and the top of the path */
+  margin-top: 16px;
 }
 
-/* The Earth turns around itself: a flat map of the world moves behind a round window.
-   The map is 192px wide and the window is 96px, so we always see half of the world. */
+/* Earth: the map moves inside a circle.
+   The map is 192px wide and the circle is 96px, so half of the map shows. */
 .earth {
   position: absolute;
-  left: calc(50% - 48px); /* in the center of the circle */
+  left: calc(50% - 48px);
   bottom: 2px;
   width: 96px;
   height: 96px;
   border-radius: 50%;
   background: url('/icons/earth-map.jpg') 0 0 / 192px 96px repeat-x;
-  /* the dark edge makes the flat map look like a ball, the blue light is the air */
   box-shadow:
     inset 0 0 14px 5px rgba(0, 0, 0, 0.65),
     0 0 12px rgba(120, 170, 255, 0.55);
-  transform: rotate(23deg); /* the real Earth is tilted too */
+  transform: rotate(23deg);
   animation: earthTurn 60s linear infinite;
 }
 
-/* The arm goes from the left edge to the center of the circle (bottom middle).
-   It turns around its right end (the center), like the hand of a clock. */
+/* The sun is at the end of this line, and the line rotates */
 .sun-arm {
   position: absolute;
-  bottom: 50px; /* the center of the Earth */
+  bottom: 50px;
   left: 20px;
   width: 110px;
   height: 2px;
   transform-origin: right center;
   transition: transform 1.2s ease;
-  /* when the card opens, the arm starts flat (the horizon) and rises to its place */
   animation: riseFromHorizon 1.8s ease-out both;
 }
 
@@ -560,19 +540,17 @@
   left: -22px;
   top: -22px;
   width: 44px;
-  height: 44px; /* the picture already has the light around the sun */
-  /* the picture turns the other way at the same time, so it stays straight */
+  height: 44px;
   animation: riseFromHorizon 1.8s ease-out both;
 }
 
-/* Like the real moon at night, the moon is a little soft, with a wide and light glow around it */
+/* Moon */
 .sun-dot.moon-on-path {
   opacity: 0.92;
   filter: drop-shadow(0 0 3px rgba(255, 250, 230, 0.6)) drop-shadow(0 0 16px rgba(200, 215, 255, 0.35));
 }
 
-/* The soft light around the Earth: its color changes with the time of day.
-   An oval that fades to nothing before its edges ("closest-side"). */
+/* Light around the Earth */
 .sun-arc-box::before {
   content: '';
   position: absolute;
@@ -595,7 +573,7 @@
 }
 
 .sun-times {
-  max-width: 260px; /* the same width as the sun path, so the times are under its two ends */
+  max-width: 260px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -614,7 +592,7 @@
 }
 
 .day-length {
-  max-width: 260px; /* under the Earth, in the middle of the sun path */
+  max-width: 260px;
   margin-top: 6px;
   text-align: center;
   font-size: 0.8rem;
@@ -626,25 +604,21 @@
   text-align: center;
 }
 
-/* Same place as the title of the "Sunrise & Sunset" card */
 .weather-tip .card-title {
   text-align: left;
 }
 
-/* The emojis don't need the dark text shadow of the card:
-   on an emoji it looks like a second, dark copy behind it */
 .detail-icon {
   text-shadow: none;
 }
 
-/* A real photo with no background, so it sits on the sky.
-   margin auto (top and bottom) keeps the tip in the middle of the card */
+/* Tip photo */
 .tip-photo {
-  margin: auto auto 0; /* auto on the left and right puts it in the middle */
+  margin: auto auto 0;
   width: 130px;
   height: 130px;
-  object-fit: contain; /* the whole picture, without stretching it */
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); /* a soft shadow under the shape */
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
 }
 
 .tip-text {
@@ -653,19 +627,18 @@
   line-height: 1.5;
 }
 
-/* ========== While new data is loading ========== */
+/* While new data is loading */
 
 .weather-content {
   transition: opacity 0.3s;
 }
 
-/* The old data stays on the page, faded, until the new data arrives */
 .weather-content.updating {
   opacity: 0.5;
-  pointer-events: none; /* no clicks while loading */
+  pointer-events: none;
 }
 
-/* ========== Next 24 hours ========== */
+/* Next 24 hours */
 
 .hourly {
   margin-bottom: 16px;
@@ -675,13 +648,13 @@
   display: flex;
   gap: 8px;
   padding: 12px;
-  overflow-x: auto; /* scroll sideways if the cards do not fit */
+  overflow-x: auto;
   scroll-snap-type: x mandatory;
   animation-delay: 0.25s;
 }
 
 .hour-item {
-  flex: 1 0 84px; /* grow, never shrink, at least 84px */
+  flex: 1 0 84px;
   text-align: center;
   padding: 10px 4px;
   border-radius: 14px;
@@ -690,15 +663,14 @@
 }
 
 .hour-item:first-child {
-  /* "Now" stands out: from gold to the red of my website, with dark text */
+  /* Current hour */
   background: linear-gradient(to bottom, var(--yellow), var(--red));
   border: none;
   color: var(--black);
-  text-shadow: none; /* dark text does not need a dark shadow */
+  text-shadow: none;
   box-shadow: 0 4px 14px rgba(255, 112, 67, 0.4);
 }
 
-/* The temperature and the rain of "Now" stay dark, so they are easy to read on the gold */
 .hour-item:first-child .hour-temp,
 .hour-item:first-child .hour-rain {
   color: var(--black);
@@ -721,7 +693,7 @@
   font-weight: 700;
 }
 
-/* The coldest and the warmest hour (same colors as the temperature bars) */
+/* Coldest and warmest hour */
 .hour-temp.coldest {
   color: var(--cold);
 }
@@ -736,14 +708,14 @@
   color: #9fd3ff;
 }
 
-/* ========== 5-day forecast ========== */
+/* 5-day forecast */
 
 .section-title {
   display: inline-block;
   margin-bottom: 12px;
   padding: 4px 14px;
   border-radius: 999px;
-  border: 1px solid var(--red); /* a thin red line around "Next 24 Hours" and "5-Day Forecast" */
+  border: 1px solid var(--red);
   color: var(--yellow);
 }
 
@@ -769,15 +741,14 @@
 }
 
 .forecast-card:hover .weather-icon {
-  scale: 1.15; /* "scale" and not "transform", so it works with the motion of the icon */
+  scale: 1.15;
 }
 
 .forecast-card .weather-icon {
   transition: scale 0.3s;
 }
 
-/* The temperature bar: the grey line is the whole week,
-   the colored part is this day (from its lowest to its highest temperature) */
+/* Temperature bar */
 .temp-bar {
   position: relative;
   height: 6px;
@@ -812,11 +783,11 @@
   font-weight: 700;
 }
 
-/* ========== Footer ========== */
+/* Footer */
 
 .app-footer {
   width: fit-content;
-  align-self: center; /* in the middle of the column */
+  align-self: center;
   padding: 6px 16px;
   border-radius: 999px;
   text-align: center;
@@ -827,7 +798,7 @@
   color: var(--yellow);
 }
 
-/* ========== Animations ========== */
+/* Animations */
 
 @keyframes fadeInUp {
   from {
@@ -859,21 +830,18 @@
   }
 }
 
-/* Only "from": the browser moves from 0deg to the place written in the style of the element */
 @keyframes riseFromHorizon {
   from {
     transform: rotate(0deg);
   }
 }
 
-/* From west to east, like the real Earth. 192px = the whole map, so the loop has no jump */
 @keyframes earthTurn {
   to {
     background-position-x: 192px;
   }
 }
 
-/* The cloud moves 3px to the left and to the right */
 @keyframes iconDrift {
   from {
     transform: translateX(-3px);
@@ -883,7 +851,6 @@
   }
 }
 
-/* The light around the moon grows and gets smaller */
 @keyframes moonGlow {
   0%,
   100% {
@@ -894,7 +861,6 @@
   }
 }
 
-/* Most of the time nothing happens, then a quick bright flash */
 @keyframes iconFlash {
   0%,
   88%,
@@ -912,9 +878,9 @@
   }
 }
 
-/* ========== Responsive (tablets and phones) ========== */
+/* Responsive */
 
-/* Laptops and smaller: the header goes a little lower, so the top of the photo stays visible */
+/* Laptop */
 @media (max-width: 1300px) {
   .app-header {
     margin-top: 66px;
@@ -927,7 +893,7 @@
   }
 
   .extra-row {
-    grid-template-columns: 1fr; /* one card under the other */
+    grid-template-columns: 1fr;
   }
 
   .forecast-list {
@@ -936,34 +902,30 @@
 }
 
 @media (max-width: 480px) {
-
   .app-header h1 {
     font-size: 1.2rem;
-    white-space: nowrap; /* "Weather Forecast" on one line */
+    white-space: nowrap;
   }
 
   .unit-toggle button {
     padding: 6px 10px;
   }
 
-  /* Less space between the boxes of the first screen */
   .container.container-welcome {
     gap: 24px;
   }
 
-  /* The recent cities stay on one line and scroll sideways */
   .recent-searches {
     flex-wrap: nowrap;
     overflow-x: auto;
-    scrollbar-width: none; /* hide the scrollbar line, the finger still scrolls */
+    scrollbar-width: none;
   }
 
   .recent-searches .chip,
   .recent-title {
-    flex-shrink: 0; /* do not make the buttons smaller */
+    flex-shrink: 0;
   }
 
-  /* The 3 boxes of the first screen stay in one row */
   .welcome-features {
     gap: 10px;
   }
@@ -1002,12 +964,11 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* 5 days in 2 columns: the last day takes the whole row, so it is not alone */
   .forecast-card:last-child {
     grid-column: span 2;
   }
 
-  /* On small phones the location button only shows the 📍 icon */
+  /* Show only the icon */
   .btn-text {
     display: none;
   }
@@ -1017,8 +978,7 @@
   }
 }
 
-/* Short screens (a laptop at 100% zoom): the first screen is more compact,
-   so everything fits, also the copyright box at the bottom */
+/* Short screens */
 @media (max-height: 800px) {
   .app {
     padding-top: 16px;
@@ -1028,12 +988,10 @@
     gap: 24px;
   }
 
-  /* No space above the title: the welcome part goes up */
   .welcome {
     padding: 0 16px;
   }
 
-  /* More space between the parts of the welcome */
   .welcome h2 {
     margin: 16px 0 10px;
     font-size: 1.8rem;
@@ -1057,7 +1015,7 @@
   }
 }
 
-/* Very small phones (320px) */
+/* Small mobile */
 @media (max-width: 360px) {
   .app {
     padding: 16px 10px 72px;
@@ -1068,7 +1026,7 @@
   }
 }
 
-/* If the user asked the system for less motion, the icons and the Earth stay still */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .earth,
   .weather-icon {

@@ -1,22 +1,17 @@
-/* Base styles for the whole page */
-
-/* The Sora font from Google Fonts (same font as my personal website).
-   @import must be at the top of the file. */
+/* Import Google Font */
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300..800&display=swap');
 
-/* The colors of the app, in one place (same yellow and black as my other projects) */
+/* Colors used in the app */
 :root {
   --yellow: #ffd700;
   --yellow-dark: #e6c200;
   --black: #0b0b0b;
-  --red: #ff7043; /* the orange-red of "Web" on my personal website ("anywhere" in the welcome title, °C / °F, the section titles, the buttons on hover, the current hour) */
-  /* A dark line and a soft shadow around each letter, and not a box behind it,
-     so the text is easy to read and the photo stays visible */
+  --red: #ff7043;
   --letter-shadow: 0 0 2px #000000, 0 0 3px #000000, 0 1px 4px #000000, 0 0 12px rgba(0, 0, 0, 0.8);
-  --line: rgba(255, 255, 255, 0.6); /* the thin line around the search bar and the buttons */
+  --line: rgba(255, 255, 255, 0.6);
   --text: #ffffff;
-  --cold: #5ec8ff; /* cold temperatures */
-  --hot: #ffa366; /* hot temperatures */
+  --cold: #5ec8ff;
+  --hot: #ffa366;
 }
 
 * {
@@ -25,7 +20,6 @@
 
 body {
   margin: 0;
-  /* If Sora does not load, the browser uses the next font in the list */
   font-family: 'Sora', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: var(--text);
   background: var(--black);
@@ -39,7 +33,6 @@ p {
   margin: 0;
 }
 
-/* Buttons and inputs do not take the font of the page by default */
 button,
 input {
   font-family: inherit;

@@ -5,8 +5,6 @@ const Forecast = ({ days, units }) => {
     return null;
   }
 
-  // The coldest and the hottest temperature of the 5 days.
-  // Each card uses them to draw its temperature bar at the right place.
   const weekMin = Math.min(...days.map((day) => day.min));
   const weekMax = Math.max(...days.map((day) => day.max));
 

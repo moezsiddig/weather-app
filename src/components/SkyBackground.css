@@ -1,18 +1,15 @@
-/* ========== The sky layer (behind the whole app) ========== */
+/* The sky layer */
 
 .sky {
-  position: fixed; /* stays in place when the page scrolls */
-  inset: 0; /* top: 0; right: 0; bottom: 0; left: 0; */
+  position: fixed;
+  inset: 0;
   z-index: 0;
-  overflow: hidden; /* hide the drops and flakes outside the screen */
-  pointer-events: none; /* clicks go through the sky to the buttons */
+  overflow: hidden;
+  pointer-events: none;
   animation: skyFadeIn 1s ease both;
 }
 
-/* ----- A photo for each weather, day and night -----
-   The class names come from getSkyType(): sky-day / sky-night and sky-clear, sky-rain...
-   The first layer is a dark shade, so the text stays easy to read.
-   The color at the end shows while the photo is loading. */
+/* Weather photos (the class names come from getSkyType) */
 
 .sky {
   --sky-shade: rgba(0, 0, 0, 0.2);
@@ -42,9 +39,7 @@
   background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/day-mist.jpg') center / cover #8f9aa3;
 }
 
-/* ----- The first screen (before the first search) -----
-   A video of the sea. It comes after .sky-day.sky-clear, so it wins.
-   The photo of the same sea is behind the video (for "reduce motion", see the end of the file). */
+/* First screen: sea video */
 
 .sky.sky-welcome {
   background: #0b0b0b url('/video/sea.jpg') center / cover;
@@ -53,10 +48,10 @@
 .sea-video {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* fills the screen, like "cover" for a photo */
+  object-fit: cover;
 }
 
-/* a light dark layer on top of the video, so the text is easy to read */
+/* Dark layer on the video */
 .sky-welcome::after {
   content: '';
   position: absolute;
@@ -88,7 +83,7 @@
   background: linear-gradient(var(--sky-shade), var(--sky-shade)), url('../assets/sky/night-mist.jpg') center / cover #000000;
 }
 
-/* ========== Rain ========== */
+/* Rain */
 
 .drop {
   position: absolute;
@@ -99,7 +94,7 @@
   animation: rainFall linear infinite;
 }
 
-/* ========== Snow ========== */
+/* Snow */
 
 .flake {
   position: absolute;
@@ -110,7 +105,7 @@
   animation: snowFall linear infinite;
 }
 
-/* ========== Lightning (only in storms) ========== */
+/* Lightning */
 
 .lightning {
   position: absolute;
@@ -120,7 +115,7 @@
   animation: flash 7s infinite;
 }
 
-/* ========== Fog (mist, haze...) ========== */
+/* Fog */
 
 .fog {
   position: absolute;
@@ -132,7 +127,7 @@
   animation: fogMove ease-in-out infinite alternate;
 }
 
-/* ========== Animations ========== */
+/* Animations */
 
 @keyframes skyFadeIn {
   from {
@@ -143,7 +138,6 @@
   }
 }
 
-/* vh = 1% of the screen height, so 110vh is a bit below the bottom of the screen */
 @keyframes rainFall {
   from {
     transform: translateY(0) rotate(12deg);
@@ -153,7 +147,6 @@
   }
 }
 
-/* The flakes move left and right a little while they fall */
 @keyframes snowFall {
   0% {
     transform: translate(0, 0);
@@ -166,7 +159,6 @@
   }
 }
 
-/* Most of the time nothing happens, then two quick flashes */
 @keyframes flash {
   0%,
   90%,
@@ -193,8 +185,7 @@
   }
 }
 
-/* If the user asked the system for less motion, we stop the animations
-   and hide the video, the falling rain and the snow */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .sky *,
   .sky {
