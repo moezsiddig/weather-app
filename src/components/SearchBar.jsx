@@ -63,6 +63,7 @@ const SearchBar = ({ onSearch, onUseLocation, loading }) => {
           value={city}
           placeholder="Search a city..."
           aria-label="City name"
+          autoComplete="off"
           onChange={(e) => {
             setCity(e.target.value);
             setInputError('');
