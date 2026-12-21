@@ -117,19 +117,21 @@ function App() {
 
         <SearchBar onSearch={handleSearch} onUseLocation={handleUseLocation} loading={loading} />
 
-        <RecentSearches
-          cities={recentCities}
-          onSelect={handleSearch}
-          onClear={() => setRecentCities([])}
-          disabled={loading}
-        />
+        {weather && (
+          <RecentSearches
+            cities={recentCities}
+            onSelect={handleSearch}
+            onClear={() => setRecentCities([])}
+            disabled={loading}
+          />
+        )}
 
         {error && <ErrorMessage message={error} onClose={() => setError(null)} />}
 
         <main>
           {loading && !weather && <Loader />}
 
-          {!loading && !weather && <Welcome onSelect={handleSearch} />}
+          {!loading && !weather && <Welcome />}
 
           {weather && (
             <div className={loading ? 'weather-content updating' : 'weather-content'}>

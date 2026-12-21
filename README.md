@@ -19,12 +19,12 @@ Built for the Deployment module of my Software Development Bootcamp.
 - **Next 24 hours:** the temperature every 3 hours with the chance of rain. The coldest hour is blue and the warmest is orange.
 - **5-day forecast:** the API gives one reading every 3 hours (40 readings), so the app groups them by day and keeps the lowest and highest temperature of each day. A coloured bar compares the 5 days.
 - **Celsius / Fahrenheit:** asks the API again in the new units. The old data stays on the page, faded, until the new data arrives, so the page does not jump.
-- **Recent searches:** the last 5 cities are saved in the browser (`localStorage`) and stay after a refresh.
+- **Recent searches:** the last 5 cities are saved in the browser (`localStorage`) and stay after a refresh. They show after the first search.
 - **Weather photos:** a real photo behind the app for each weather, day and night (clear, clouds, rain, storm, snow, mist). Rain, lightning, falling snow and fog move on top of the photo, made with CSS `@keyframes` and React `map()`, no library. The animations stop when the "reduce motion" setting is on.
 - **City photos:** 20 famous cities (Cairo, Paris, Ottawa, Toronto, New York...) show their own landmark, with one photo for the day and one for the night. The app finds the city from its coordinates, so "My location" works too. All the other cities show the weather photo.
-- **Text as part of the photo:** there are no boxes behind the text, so the landmark stays visible. A dark shadow around each letter (CSS `text-shadow`) keeps the text easy to read on every photo.
+- **Text as part of the photo:** there are no boxes behind the text, so the landmark stays visible. A dark shadow around each letter (CSS `text-shadow`) keeps the text easy to read on every photo. Only the search box and the °C/°F buttons have a light glass behind them (CSS `backdrop-filter`), so they are easy to find; it turns yellow when you type.
 - **Real icons:** the sun, the moon and the Earth are NASA photos, and the clouds are cut from a photo of a real cloud.
-- **First screen:** a short video of the sea that plays again and again (HTML `video`). With the "reduce motion" setting, a photo of the same sea takes its place.
+- **First screen:** only the title, the °C/°F buttons, the search box and today's date. The date changes by itself at midnight. Behind them, a short video of the sea that plays again and again (HTML `video`). With the "reduce motion" setting, a photo of the same sea takes its place.
 - **Responsive:** tested at 320px and 375px (phone), 768px (tablet), 1024px, 1280px and 1900px (computer), and on short laptop screens.
 
 ## Error handling
@@ -50,7 +50,7 @@ The console stays clean: errors are shown on the page, not printed in the consol
 | Front end | React 19 (components, props, `useState`, `useEffect`), Vite |
 | API calls | Axios, `async` / `await`, `Promise.all` |
 | Data | OpenWeatherMap: [Current weather](https://openweathermap.org/current) and [5 day / 3 hour forecast](https://openweathermap.org/forecast5) |
-| Style | CSS3 (Flexbox, Grid, custom properties, keyframe animations, media queries, `text-shadow`), HTML `video`, Sora font from Google Fonts |
+| Style | CSS3 (Flexbox, Grid, custom properties, keyframe animations, media queries, `text-shadow`, `backdrop-filter`), HTML `video`, Sora font from Google Fonts |
 | Code quality | ESLint, Node.js test runner (`node --test`), GitHub Actions |
 | Hosting | Render (Static Site) |
 
@@ -122,7 +122,7 @@ src/components/
   SearchBar.jsx                Search form, input check, "My location" button
   UnitToggle.jsx               °C / °F buttons
   RecentSearches.jsx           Last 5 cities
-  Welcome.jsx                  First screen, before the first search
+  Welcome.jsx                  First screen: today's date, before the first search
   CurrentWeather.jsx           Main weather card
   WeatherDetail.jsx            One detail (Humidity, Wind...)
   WeatherIcon.jsx              The weather icon, used in 2 places
@@ -146,7 +146,7 @@ REFLECTION.md                  What I learned
 - **The other components** only show data, so they stay small. Only two have their own state: `SearchBar` (the text in the input and its error message) and `SunPath` (the time now).
 - **`api/weatherApi.js`** is the only file that talks to the API. The current weather and the forecast are asked for at the same time with `Promise.all`.
 - **`utils/formatters.js`** and **`utils/cityPhotos.js`** have small functions without React, so they are easy to test.
-- **`useEffect`** saves the recent cities in `localStorage` every time the list changes. In `SunPath` it starts a timer that moves the sun every minute, and stops it when the card is removed.
+- **`useEffect`** saves the recent cities in `localStorage` every time the list changes. In `SunPath` it starts a timer that moves the sun every minute, and in `Welcome` a timer that keeps today's date up to date. Both timers stop when the component is removed.
 
 ## Tests
 

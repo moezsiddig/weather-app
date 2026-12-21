@@ -9,6 +9,7 @@
   --red: #ff7043;
   --letter-shadow: 0 0 2px #000000, 0 0 3px #000000, 0 1px 4px #000000, 0 0 12px rgba(0, 0, 0, 0.8);
   --line: rgba(255, 255, 255, 0.6);
+  --glass: rgba(255, 255, 255, 0.1);
   --text: #ffffff;
   --cold: #5ec8ff;
   --hot: #ffa366;

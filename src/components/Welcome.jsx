@@ -1,4 +1,4 @@
-const popularCities = ['Toronto', 'Vancouver', 'London', 'Dubai', 'Tokyo'];
+import { useState, useEffect } from 'react';
 
 const features = [
   { icon: '🌡️', text: 'Now, in °C or °F' },
@@ -6,20 +6,27 @@ const features = [
   { icon: '📅', text: '5-day forecast' },
 ];
 
-const Welcome = ({ onSelect }) => {
+// Example: Monday, December 21, 2026
+const getToday = () => {
+  return new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+};
+
+const Welcome = () => {
+  const [today, setToday] = useState(getToday);
+
+  useEffect(() => {
+    const timer = setInterval(() => setToday(getToday()), 60000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section className="welcome">
-      <h2>
-        Check the weather <span>anywhere</span>
-      </h2>
-      <p className="welcome-text">Type a city name, use your location, or try one of these cities:</p>
-      <div className="welcome-cities">
-        {popularCities.map((city) => (
-          <button key={city} type="button" className="chip city-chip" onClick={() => onSelect(city)}>
-            {city}
-          </button>
-        ))}
-      </div>
+      <h2 className="today">{today}</h2>
 
       <div className="welcome-features">
         {features.map((feature) => (

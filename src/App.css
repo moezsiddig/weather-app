@@ -80,6 +80,8 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 4px;
+  background: var(--glass);
+  backdrop-filter: blur(6px);
 }
 
 .unit-toggle button {
@@ -93,9 +95,15 @@
   transition: background 0.3s, color 0.3s;
 }
 
-.unit-toggle button.active {
-  background: rgba(255, 255, 255, 0.12);
+.unit-toggle button:hover:not(.active) {
   color: var(--yellow);
+}
+
+/* Same yellow as the Search button */
+.unit-toggle button.active {
+  background: var(--yellow);
+  color: var(--black);
+  text-shadow: none;
 }
 
 /* Search bar */
@@ -107,11 +115,18 @@
   padding: 6px 6px 6px 18px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  transition: border-color 0.3s, box-shadow 0.3s;
+  background: var(--glass);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.search-row:hover {
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .search-row:focus-within {
-  box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.45);
+  border-color: var(--yellow);
+  background: rgba(0, 0, 0, 0.3);
 }
 
 .search-icon {
@@ -129,7 +144,7 @@
 }
 
 .search-row input::placeholder {
-  color: var(--text);
+  color: rgba(255, 255, 255, 0.85);
   opacity: 1;
 }
 
@@ -144,11 +159,12 @@
 .search-row .btn-secondary {
   background: transparent;
   color: var(--text);
-  border: 2px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
 }
 
 .search-row .btn-secondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--yellow);
+  color: var(--yellow);
 }
 
 .btn {
@@ -190,8 +206,7 @@
 
 /* Recent searches and city buttons */
 
-.recent-searches,
-.welcome-cities {
+.recent-searches {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -220,8 +235,7 @@
   color: var(--text);
 }
 
-.recent-searches .chip,
-.city-chip {
+.recent-searches .chip {
   font-weight: 700;
 }
 
@@ -283,32 +297,9 @@
   animation: fadeInUp 0.5s ease both;
 }
 
-.welcome h2 {
-  margin: 16px 0 10px;
+.today {
+  margin: 8px 0 0;
   font-size: 2rem;
-}
-
-.welcome h2 span {
-  color: var(--red);
-}
-
-.welcome-text {
-  font-size: 1.05rem;
-}
-
-.welcome-cities {
-  justify-content: center;
-  margin: 24px 0 0;
-}
-
-.welcome-features::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--line);
 }
 
 /* Features */
@@ -317,9 +308,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 24px;
-  margin-top: 32px;
-  padding-top: 40px;
-  position: relative;
+  margin-top: 48px;
   width: 100%;
   max-width: 560px;
 }
@@ -948,7 +937,7 @@
     padding: 32px 16px;
   }
 
-  .welcome h2 {
+  .today {
     font-size: 1.5rem;
   }
 
@@ -992,18 +981,12 @@
     padding: 0 16px;
   }
 
-  .welcome h2 {
-    margin: 16px 0 10px;
+  .today {
     font-size: 1.8rem;
   }
 
-  .welcome-cities {
-    margin-top: 24px;
-  }
-
   .welcome-features {
-    margin-top: 32px;
-    padding-top: 32px;
+    margin-top: 40px;
   }
 
   .welcome-features div {

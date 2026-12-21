@@ -168,7 +168,15 @@ boxes covered most of the photo. I removed them and used `text-shadow`: a dark
 line and a soft shadow around each letter. Now the text looks like a part of the
 photo, and the landmark stays visible.
 
-**Challenge 13: Giving credit**
+**Challenge 13: A simpler first screen**
+
+The first screen had a title, a long sentence, five city buttons and a line. It
+was too much text, and it hid the sea video. I kept only what the user needs: the
+search box, the °C / °F buttons and today's date. The date uses `useState` and a
+`setInterval` in `useEffect`, the same way as the sun, so it changes by itself at
+midnight. I checked the assignment first: none of the removed parts were required.
+
+**Challenge 14: Giving credit**
 
 The photos and the video are free, from Pexels, Pixabay, Wikimedia Commons and
 NASA. I wrote the names of the photographers in the README, because using
