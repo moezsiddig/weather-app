@@ -128,10 +128,6 @@
   background: rgba(0, 0, 0, 0.3);
 }
 
-.search-icon {
-  font-size: 1.2rem;
-}
-
 .search-row input {
   flex: 1;
   min-width: 0;

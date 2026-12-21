@@ -35,9 +35,6 @@ const SearchBar = ({ onSearch, onUseLocation, loading }) => {
   return (
     <form className="search-bar" onSubmit={handleSubmit}>
       <div className="search-row">
-        <span className="search-icon" aria-hidden="true">
-          🔍
-        </span>
         <input
           type="text"
           name="city"
