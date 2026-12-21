@@ -175,6 +175,8 @@ was too much text, and it hid the sea video. I kept only what the user needs: th
 search box, the °C / °F buttons and today's date. The date uses `useState` and a
 `setInterval` in `useEffect`, the same way as the sun, so it changes by itself at
 midnight. I checked the assignment first: none of the removed parts were required.
+After that I did the same on the city screen: 3 weather details instead of 6, no
+text about the length of the day, and only an icon for each of the 5 days.
 
 **Challenge 14: Giving credit**
 

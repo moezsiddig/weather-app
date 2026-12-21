@@ -17,7 +17,7 @@ const RecentSearches = ({ cities, onSelect, onClear, disabled }) => {
           {city}
         </button>
       ))}
-      <button type="button" className="chip chip-clear" onClick={onClear} disabled={disabled}>
+      <button type="button" className="chip" onClick={onClear} disabled={disabled}>
         Clear
       </button>
     </div>

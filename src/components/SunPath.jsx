@@ -3,14 +3,6 @@ import { formatTime, getSunProgress, getNightProgress, getMoonPhase } from '../u
 
 const getNowInSeconds = () => Math.floor(Date.now() / 1000);
 
-// Example: 6h 20m
-const formatDuration = (seconds) => {
-  const totalMinutes = Math.round(seconds / 60);
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
-  return `${hours}h ${minutes}m`;
-};
-
 const SunPath = ({ weather }) => {
   const timezone = weather.timezone;
 
@@ -37,8 +29,6 @@ const SunPath = ({ weather }) => {
   } else if (isDay) {
     horizon = 'horizon-day';
   }
-
-  const nextSunrise = now < sunrise ? sunrise : sunrise + 86400;
 
   return (
     <section className="sun-path card">
@@ -67,12 +57,6 @@ const SunPath = ({ weather }) => {
           {formatTime(sunset, timezone)}
         </p>
       </div>
-
-      <p className="day-length">
-        {isDay ? `${Math.round(progress * 100)}% of the day` : `${Math.round(progress * 100)}% of the night`}
-        <br />
-        {isDay ? `Day length: ${formatDuration(sunset - sunrise)}` : `Sunrise in ${formatDuration(nextSunrise - now)}`}
-      </p>
     </section>
   );
 };

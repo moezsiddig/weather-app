@@ -1,11 +1,9 @@
 import WeatherDetail from './WeatherDetail.jsx';
-import { formatTime, formatLongDate, getTempClass, getUnitLabels, getWindDirection } from '../utils/formatters.js';
+import { formatTime, getTempClass, getUnitLabels, getWindDirection } from '../utils/formatters.js';
 
 const CurrentWeather = ({ weather, units }) => {
   const labels = getUnitLabels(units);
   const timezone = weather.timezone;
-
-  const visibilityKm = (weather.visibility / 1000).toFixed(1);
 
   // The API gives where the wind comes from,
   // so add 180 to show where it goes
@@ -24,7 +22,7 @@ const CurrentWeather = ({ weather, units }) => {
             {weather.name}, {weather.sys.country}
           </h2>
           <p className="date">
-            {formatLongDate(weather.dt, timezone)} · 🕒 {formatTime(weather.dt, timezone)} local time
+            🕒 {formatTime(weather.dt, timezone)}
           </p>
           <p className="description">{weather.weather[0].description}</p>
           <p className="min-max">
@@ -48,9 +46,6 @@ const CurrentWeather = ({ weather, units }) => {
           label="Wind"
           value={`${weather.wind.speed} ${labels.speed} ${getWindDirection(windDegrees)}`}
         />
-        <WeatherDetail icon="⏲️" label="Pressure" value={`${weather.main.pressure} hPa`} />
-        <WeatherDetail icon="👁️" label="Visibility" value={`${visibilityKm} km`} />
-        <WeatherDetail icon="☁️" label="Clouds" value={`${weather.clouds.all}%`} />
       </div>
     </section>
   );

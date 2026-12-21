@@ -13,7 +13,6 @@ const ForecastCard = ({ day, units, index, weekMin, weekMax }) => {
     <div className="forecast-card card" style={{ animationDelay: `${index * 0.1}s` }}>
       <p className="forecast-day">{day.dayName}</p>
       <WeatherIcon icon={day.icon} description={day.description} size="icon-medium" />
-      <p className="forecast-description">{day.description}</p>
 
       <div className="temp-bar">
         <div className="temp-bar-fill" style={{ left: `${barStart}%`, width: `${barWidth}%` }}></div>

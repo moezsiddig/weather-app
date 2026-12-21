@@ -77,7 +77,6 @@
 
 .unit-toggle {
   display: flex;
-  border: 1px solid var(--line);
   border-radius: 999px;
   padding: 4px;
   background: var(--glass);
@@ -221,7 +220,7 @@
 }
 
 .chip {
-  border: 1px solid var(--line);
+  border: none;
   background: transparent;
   color: var(--text);
   padding: 6px 14px;
@@ -237,11 +236,6 @@
 
 .recent-searches .chip {
   font-weight: 700;
-}
-
-/* Clear button */
-.chip-clear {
-  border-style: dashed;
 }
 
 /* Error message */
@@ -442,15 +436,12 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid transparent;
-  border-radius: 14px;
   padding: 12px 0;
-  transition: transform 0.2s, border-color 0.2s;
+  transition: transform 0.2s;
 }
 
 .weather-detail:hover {
   transform: scale(1.04);
-  border-color: var(--yellow);
 }
 
 .detail-icon {
@@ -580,12 +571,6 @@
   text-align: right;
 }
 
-.day-length {
-  max-width: 260px;
-  margin-top: 6px;
-  text-align: center;
-  font-size: 0.8rem;
-}
 
 .weather-tip {
   display: flex;
@@ -700,11 +685,7 @@
 /* 5-day forecast */
 
 .section-title {
-  display: inline-block;
   margin-bottom: 12px;
-  padding: 4px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--red);
   color: var(--yellow);
 }
 
@@ -717,12 +698,11 @@
 .forecast-card {
   text-align: center;
   padding: 16px 8px;
-  transition: transform 0.2s, border-color 0.2s;
+  transition: transform 0.2s;
 }
 
 .forecast-card:hover {
   transform: translateY(-6px);
-  border-color: var(--yellow);
 }
 
 .forecast-day {
@@ -755,11 +735,6 @@
   background: linear-gradient(to right, var(--cold), var(--yellow), var(--hot));
 }
 
-.forecast-description {
-  text-transform: capitalize;
-  font-size: 0.85rem;
-  min-height: 2.4em;
-}
 
 .forecast-temps {
   display: flex;
@@ -877,16 +852,28 @@
 }
 
 @media (max-width: 768px) {
-  .details-grid {
-    grid-template-columns: repeat(2, 1fr);
+  /* Icon above the text, so the 3 details fit in one row */
+  .weather-detail {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
   }
 
   .extra-row {
     grid-template-columns: 1fr;
   }
 
+  /* One row that moves with the finger, like the next 24 hours */
   .forecast-list {
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-top: 8px;
+  }
+
+  .forecast-card {
+    flex: 1 0 110px;
+    scroll-snap-align: start;
   }
 }
 
@@ -947,14 +934,6 @@
 
   .temperature {
     font-size: 3.5rem;
-  }
-
-  .forecast-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .forecast-card:last-child {
-    grid-column: span 2;
   }
 
   /* Show only the icon */

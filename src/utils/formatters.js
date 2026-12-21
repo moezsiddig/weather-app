@@ -12,16 +12,6 @@ export const formatTime = (unixSeconds, timezone) => {
   });
 };
 
-// Example: Saturday, December 6
-export const formatLongDate = (unixSeconds, timezone) => {
-  return toCityDate(unixSeconds, timezone).toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
-};
-
 export const getUnitLabels = (units) => {
   if (units === 'imperial') {
     return { temp: '°F', speed: 'mph' };

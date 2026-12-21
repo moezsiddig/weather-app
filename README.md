@@ -12,12 +12,12 @@ Built for the Deployment module of my Software Development Bootcamp.
 
 - **Search:** by city name (`Toronto` or `Paris, FR`), with a check before the request: the name cannot be empty, too short, or contain numbers. If two cities have the same name, add the country: `Rome` alone gives a city in the USA, `Rome, IT` gives Rome in Italy.
 - **My location:** uses the browser's location and searches by coordinates.
-- **Current weather:** temperature, description, feels like, high and low, humidity, pressure, visibility, clouds, and the local time of the city (not the time on my computer). The temperature is blue when it is freezing and orange when it is hot.
+- **Current weather:** temperature, description, high and low, feels like, humidity, wind, and the local time of the city (not the time on my computer). The temperature is blue when it is freezing and orange when it is hot.
 - **Wind:** an arrow turns to show where the wind blows, with the direction written as N, NE, E...
-- **Sunrise and sunset:** the sun goes over a turning Earth and stands at its real place right now, with the part of the day that has passed and the length of the day. At night the moon takes its place, in its real phase for tonight.
+- **Sunrise and sunset:** the sun goes over a turning Earth and stands at its real place right now, with the time of sunrise and sunset. At night the moon takes its place, in its real phase for tonight.
 - **Tip of the day:** a short advice from the weather and the temperature (umbrella, warm hat, drink water...), with a photo.
 - **Next 24 hours:** the temperature every 3 hours with the chance of rain. The coldest hour is blue and the warmest is orange.
-- **5-day forecast:** the API gives one reading every 3 hours (40 readings), so the app groups them by day and keeps the lowest and highest temperature of each day. A coloured bar compares the 5 days.
+- **5-day forecast:** the API gives one reading every 3 hours (40 readings), so the app groups them by day and keeps the lowest and highest temperature of each day, with an icon for its weather. A coloured bar compares the 5 days.
 - **Celsius / Fahrenheit:** asks the API again in the new units. The old data stays on the page, faded, until the new data arrives, so the page does not jump.
 - **Recent searches:** the last 5 cities are saved in the browser (`localStorage`) and stay after a refresh. They show after the first search.
 - **Weather photos:** a real photo behind the app for each weather, day and night (clear, clouds, rain, storm, snow, mist). Rain, lightning, falling snow and fog move on top of the photo, made with CSS `@keyframes` and React `map()`, no library. The animations stop when the "reduce motion" setting is on.
