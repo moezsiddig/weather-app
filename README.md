@@ -222,8 +222,8 @@ Free photos from [Pexels](https://www.pexels.com/), and three photos from Wikime
 
 ### Tip of the day photos (cut out from free photos)
 
-- Umbrella by [garten-gg](https://pixabay.com/photos/umbrella-parasol-protection-3455814/), gloves by [qwry](https://pixabay.com/photos/gloves-heart-blue-winter-knit-1601400/), hat by [photogrammer7](https://pixabay.com/photos/woolen-hat-hat-fur-woolen-baby-1712687/), sweater by [Pexels](https://pixabay.com/photos/fashion-sweater-wool-clothing-1283863/) and sunglasses by [alles](https://pixabay.com/photos/glasses-sunglasses-vacation-fashion-4617347/), on Pixabay.
-- Water bottles by [Marina Leonova](https://www.pexels.com/photo/7509048/) on Pexels.
+- Umbrella by [garten-gg](https://pixabay.com/photos/umbrella-parasol-protection-3455814/), gloves by [qwry](https://pixabay.com/photos/gloves-heart-blue-winter-knit-1601400/), hat by [photogrammer7](https://pixabay.com/photos/woolen-hat-hat-fur-woolen-baby-1712687/) and sweater by [Pexels](https://pixabay.com/photos/fashion-sweater-wool-clothing-1283863/), on Pixabay.
+- Sunglasses by [Felipe Ferreira](https://www.pexels.com/photo/701877/) and water bottle by [nerea arance](https://www.pexels.com/photo/11860563/) on Pexels.
 - Storm cloud: from the stormy night photo above.
 
 ## Author
