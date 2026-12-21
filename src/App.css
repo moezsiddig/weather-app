@@ -199,7 +199,46 @@
   font-weight: 600;
 }
 
-/* Recent searches and city buttons */
+/* City suggestions under the search box */
+.search-bar {
+  position: relative;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  max-width: 320px;
+  margin: 6px 0 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+.suggestions button {
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.suggestions button:hover {
+  background: var(--yellow);
+  color: var(--black);
+  text-shadow: none;
+}
+
+/* Recent searches */
 
 .recent-searches {
   display: flex;

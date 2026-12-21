@@ -11,6 +11,7 @@ Built for the Deployment module of my Software Development Bootcamp.
 ## Highlights
 
 - **Search:** by city name (`Toronto` or `Paris, FR`), with a check before the request: the name cannot be empty, too short, or contain numbers. If two cities have the same name, add the country: `Rome` alone gives a city in the USA, `Rome, IT` gives Rome in Italy.
+- **City suggestions:** when you type a letter, up to 5 cities that start with it show under the search box (from a list of 55 cities). Click one to see its weather; click anywhere else to hide the list. Other cities still work with the Search button.
 - **My location:** uses the browser's location and searches by coordinates.
 - **Current weather:** temperature, description, high and low, feels like, humidity, wind, and the local time of the city (not the time on my computer). The temperature is blue when it is freezing and orange when it is hot.
 - **Wind:** an arrow turns to show where the wind blows, with the direction written as N, NE, E...
@@ -117,6 +118,7 @@ src/assets/sky/                Weather photos, one for each weather (day and nig
 src/api/weatherApi.js          The only file that calls the API, and the error messages
 src/utils/formatters.js        Small helper functions (time, units, icon, moon phase, wind, sun, temperature color, tip, sky, forecast)
 src/utils/cityPhotos.js        The list of the city photos, and how to find the right one
+src/utils/cityNames.js         The list of cities for the suggestions
 src/components/
   SkyBackground.jsx / .css     The photo or the sea video, with moving rain, snow, lightning and fog
   SearchBar.jsx                Search form, input check, "My location" button
@@ -135,6 +137,7 @@ src/components/
   ErrorMessage.jsx             Error box
 test/formatters.test.js        Unit tests of the helper functions
 test/cityPhotos.test.js        Unit tests of the city photos
+test/cityNames.test.js         Unit tests of the city suggestions
 .github/workflows/ci.yml       Lint, tests and build on every push
 .env.example                   The variable the app needs (without the real key)
 REFLECTION.md                  What I learned
@@ -145,12 +148,12 @@ REFLECTION.md                  What I learned
 - **`App.jsx`** is the only component that keeps the main state (`weather`, `forecast`, `hourly`, `units`, `loading`, `error`, `lastLocation`, `recentCities`). It sends the data down with **props**, and the components send the user's actions back up with **callback functions** (`onSearch`, `onChange`, `onSelect`...).
 - **The other components** only show data, so they stay small. Only two have their own state: `SearchBar` (the text in the input and its error message) and `SunPath` (the time now).
 - **`api/weatherApi.js`** is the only file that talks to the API. The current weather and the forecast are asked for at the same time with `Promise.all`.
-- **`utils/formatters.js`** and **`utils/cityPhotos.js`** have small functions without React, so they are easy to test.
+- **`utils/formatters.js`**, **`utils/cityPhotos.js`** and **`utils/cityNames.js`** have small functions without React, so they are easy to test.
 - **`useEffect`** saves the recent cities in `localStorage` every time the list changes. In `SunPath` it starts a timer that moves the sun every minute, and in `Welcome` a timer that keeps today's date up to date. Both timers stop when the component is removed.
 
 ## Tests
 
-The 15 unit tests (`npm test`) check the helper functions: the local time of a city, the unit labels, the type of sky, the weather icon, the moon phase, the wind direction, the position of the sun and of the moon, the tip of the day, the color of the temperature, the photo of the city, and the grouping of the forecast by day. GitHub Actions runs ESLint, the tests and the build on every push and pull request.
+The 17 unit tests (`npm test`) check the helper functions: the local time of a city, the unit labels, the type of sky, the weather icon, the moon phase, the wind direction, the position of the sun and of the moon, the tip of the day, the color of the temperature, the photo of the city, the city suggestions, and the grouping of the forecast by day. GitHub Actions runs ESLint, the tests and the build on every push and pull request.
 
 ## Additional notes
 

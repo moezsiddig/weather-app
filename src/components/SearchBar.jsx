@@ -1,8 +1,22 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { getCitySuggestions } from '../utils/cityNames.js';
 
 const SearchBar = ({ onSearch, onUseLocation, loading }) => {
   const [city, setCity] = useState('');
   const [inputError, setInputError] = useState('');
+  const [showSuggestions, setShowSuggestions] = useState(false);
+
+  // Hide the suggestions when the user clicks outside the search box
+  useEffect(() => {
+    const hideSuggestions = (event) => {
+      if (event.target.name !== 'city') {
+        setShowSuggestions(false);
+      }
+    };
+
+    document.addEventListener('click', hideSuggestions);
+    return () => document.removeEventListener('click', hideSuggestions);
+  }, []);
 
   const validateCity = (value) => {
     if (value === '') {
@@ -15,6 +29,14 @@ const SearchBar = ({ onSearch, onUseLocation, loading }) => {
       return 'A city name cannot contain numbers.';
     }
     return '';
+  };
+
+  const suggestions = getCitySuggestions(city);
+
+  const handleSuggestionClick = (name) => {
+    onSearch(name);
+    setCity('');
+    setInputError('');
   };
 
   const handleSubmit = (e) => {
@@ -44,6 +66,7 @@ const SearchBar = ({ onSearch, onUseLocation, loading }) => {
           onChange={(e) => {
             setCity(e.target.value);
             setInputError('');
+            setShowSuggestions(true);
           }}
           disabled={loading}
         />
@@ -60,6 +83,18 @@ const SearchBar = ({ onSearch, onUseLocation, loading }) => {
           📍 <span className="btn-text">My location</span>
         </button>
       </div>
+      {showSuggestions && suggestions.length > 0 && (
+        <ul className="suggestions" aria-label="City suggestions">
+          {suggestions.map((name) => (
+            <li key={name}>
+              <button type="button" onClick={() => handleSuggestionClick(name)} disabled={loading}>
+                {name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
       {inputError && <p className="input-error">{inputError}</p>}
     </form>
   );

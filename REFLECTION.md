@@ -178,7 +178,17 @@ midnight. I checked the assignment first: none of the removed parts were require
 After that I did the same on the city screen: 3 weather details instead of 6, no
 text about the length of the day, and only an icon for each of the 5 days.
 
-**Challenge 14: Giving credit**
+**Challenge 14: City suggestions**
+
+I wanted suggestions under the search box, like in my family tree project. There
+were thousands of cities, so I wrote a list of 55 famous cities and checked that
+each name works with the API. When the user types, `filter()` and `startsWith()`
+keep the cities that start with the same letters. In my family tree project I
+built the list with `createElement`; in React I only show it with `map()`.
+To hide the list when the user clicks outside, I used `document.addEventListener`
+like in my family tree project, inside a `useEffect` that removes it at the end.
+
+**Challenge 15: Giving credit**
 
 The photos and the video are free, from Pexels, Pixabay, Wikimedia Commons and
 NASA. I wrote the names of the photographers in the README, because using
